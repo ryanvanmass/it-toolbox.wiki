@@ -1,0 +1,46 @@
+# IT Toolbox
+
+IT Toolbox is a cross-platform desktop app for IT staff. It puts the tools for reaching and managing infrastructure in one window: Google Cloud VMs over Identity-Aware Proxy (no public IP or VPN), local QEMU/libvirt VMs, hand-registered servers, cloud storage, and your identity provider.
+
+> **Version note.** These pages were written against **v0.3.6** (September 2026). The app moves quickly, so when a page and the app disagree, trust the app and please fix the page. Where the maintainers' own notes say a feature is unverified, the page says so.
+
+## Start here
+
+| I want to… | Read |
+|---|---|
+| Install the app | [Installation](Installation) |
+| Get connected for the first time | [Getting Started](Getting-Started) |
+| Fix something that isn't working | [Troubleshooting](Troubleshooting) |
+| Know where my data and credentials go | [Security and Data](Security-and-Data) |
+| Contribute code | [Contributing](Contributing) and [Architecture](Architecture) |
+| Cut a release | [Releasing](Releasing) |
+
+## What's in the app
+
+Each item in the left sidebar is a **module**. Sessions from any module (terminals, RDP, SPICE, file browsers) open as tabs in one shared pane below the module's header, so you can switch between them without leaving your place.
+
+| Module | What it does | Needs |
+|---|---|---|
+| [Connection Manager](Connection-Manager) | Browse GCP projects and VMs; connect by RDP, SSH, or SFTP over IAP; browse GCS buckets | gcloud CLI (for sign-in) |
+| [QEMU and SPICE](QEMU-and-SPICE) | Manage libvirt hosts and VMs, open an embedded SPICE console, deploy and configure VMs | `virsh` (Linux-focused) |
+| [Manual Connections and SFTP](Manual-Connections-and-SFTP) | Your own RDP / SSH / SFTP / FTP targets, optionally through an SSH gateway; a two-pane file transfer client | nothing extra |
+| [GL.iNet Dashboard](GL.iNet-Dashboard) | Status, clients, WiFi, VPN and reboot for GL.iNet routers | `python-glinet` (optional, not bundled) |
+| [Shell Launcher](Shell-Launcher) | Launch any shell installed on this machine in an embedded terminal | nothing |
+| [Cloud Storage](Cloud-Storage) | Configure and browse any [rclone](https://rclone.org) remote (S3, SFTP, WebDAV, Drive, …) | `rclone` CLI |
+| [Identity Management](Identity-Management) | Browse JumpCloud devices and users | JumpCloud API key |
+| [Settings](Settings) | Updates, integrations, RDP, terminal and double-click preferences | nothing |
+
+## Platform support at a glance
+
+| | Linux | Windows | macOS |
+|---|---|---|---|
+| Packaged install | `.deb` (Ubuntu) and `.rpm` (Fedora), amd64 | Installer (`setup.exe`) | none, run from source |
+| Embedded RDP | yes (needs system FreeRDP 3) | yes (Settings can fetch the DLLs) | not documented |
+| Embedded SPICE | yes | no | no |
+| In-app "Download & Install" updates | no (download the package yourself) | yes | no |
+
+See [Known Limitations](Known-Limitations) for what has and hasn't been verified on real systems.
+
+## About these docs
+
+The repository's `docs/` folder holds the maintainers' engineering notes: design decisions, verification logs, and hand-off notes. They are more detailed than this wiki but written for people working on the code, and some are dated. This wiki is the user-facing and contributor-facing layer on top.

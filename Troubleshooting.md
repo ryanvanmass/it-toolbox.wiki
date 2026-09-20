@@ -1,0 +1,90 @@
+# Troubleshooting
+
+Start with **Settings → Integrations**. It reports whether each external tool (rclone, gcloud, `virsh`, `virt-install`, `python-glinet`) was found, and it's the quickest way to see why a feature is missing. Note that the app generally looks for tools **when it starts**, so after installing one, restart IT Toolbox.
+
+## Connection Manager
+
+### There is no GCP root in the tree
+- **Not signed in.** Sign in at **Settings → Integrations → gcloud → Sign In…**. The main screen has no sign-in button. If Settings says *gcloud CLI not found*, install the CLI ([Installation](Installation#optional-tools)) and relaunch.
+- **A sign-in error dialog ("gcloud auth failed")** shows gcloud's own message. Try `gcloud auth login` in a terminal to see the same error with more context.
+- **You're signed in but see no projects.** The tree only shows projects you selected. Right-click the **GCP** root → **Select Projects…**. If you dismissed the first-run selection dialog, none are selected.
+
+### The QEMU or GL.iNet root is missing
+- **QEMU** appears only when `virsh` is on your PATH (install `libvirt-client` / `libvirt-clients`, then restart the app).
+- **GL.iNet** appears only when `python-glinet` is installed in the app's Python environment (`pip install python-glinet`). On a packaged install you'll need to redo this after each update ([Installation](Installation#optional-tools)).
+
+### "RDP unavailable"
+The embedded RDP client couldn't load FreeRDP's native libraries.
+- **Linux:** install your distro's FreeRDP 3 package (the error text asks *"Is the freerdp/libfreerdp3 package installed?"*).
+- **Windows:** **Settings → Remote Desktop → FreeRDP (Windows) → Fetch FreeRDP DLLs**, or build them yourself and set `IT_TOOLBOX_FREERDP_DIR`. See [Settings](Settings#freerdp-windows). The error lists every DLL name it tried.
+
+### RDP looks wrong or types the wrong characters
+- **Wrong symbols** (Shift+punctuation such as `"` or `:` typing the wrong character or nothing): change [Settings → RDP Keyboard Layout](Settings#rdp-keyboard-layout) to a layout the VM actually has.
+- **Desktop didn't resize:** right-click the RDP tab → **Refresh Resolution**.
+- **Slow redraw when resizing:** set a fixed resolution in [Settings → RDP Display](Settings#rdp-display).
+- **You need the password:** for Windows VMs in GCP, right-click → **Set Password…** (shown once, not stored).
+
+### SSH to a GCP Linux VM is refused
+Your key probably isn't authorised on that VM. Right-click → **Upload Public Key…** and use the same username the app will connect with (the default username is set by right-clicking *Connection Manager* → *Set Default Username…*). Check which public key is being offered under [Settings → GCP SSH Key](Settings#gcp-ssh-key).
+
+### An instance action failed
+Power actions, **Set Password…** and **Upload Public Key…** show Google's error text in an *Instance action failed* dialog. It's usually a missing IAM permission on the project, or (for tunnels) a firewall that doesn't allow Google's IAP range. See [Connection Manager](Connection-Manager#how-gcp-connections-work).
+
+### QEMU / SPICE
+- **"Connect via SPICE" is not offered:** PyGObject and the SPICE client library aren't visible to Python. Install the system packages and, when running from source, create the venv with `--system-site-packages` ([QEMU and SPICE](QEMU-and-SPICE#requirements)).
+- **"No SPICE port available":** the VM was created with VNC graphics. Right-click → **Configure…** → **Display** and switch it to SPICE, then restart the VM.
+- **SFTP can't find the guest:** right-click the VM → **Set IP Address…** ([details](QEMU-and-SPICE#guest-ip-discovery-for-sftp)).
+
+### SFTP and host keys
+- **"Host key not yet trusted":** expected on first connect; verify the SHA256 fingerprint and accept.
+- **"Host key doesn't match":** the server's key changed. If that's expected (reinstall, new server on the same address), remove its old line from `~/.ssh/known_hosts` and reconnect. The app deliberately gives no one-click override.
+
+## Other modules
+
+- **Cloud Storage shows no remotes / "rclone not found":** install rclone or set its location ([Cloud Storage](Cloud-Storage#requirement)).
+- **Identity Management shows *Unauthorized* or a 401:** the JumpCloud API key is wrong or API access isn't enabled for your account. Use **Test Connection** in the key dialog.
+- **Identity Management columns are blank:** field names are best-effort and unverified against a live org ([Identity Management](Identity-Management#verification-status)).
+- **A shell doesn't show in Shell Launcher:** use **Refresh**. On Windows, discovery hasn't been confirmed on real machines ([Shell Launcher](Shell-Launcher#verification-status)).
+
+## Installing and updating
+
+### Linux
+- **Won't install / fails at launch with `ModuleNotFoundError: No module named 'it_toolbox'`:** the package is built against one specific system Python (`.deb`: Ubuntu 24.04's 3.12; `.rpm`: Fedora 44's 3.14). On any other Python, run from source instead ([Installation](Installation#from-source-any-platform)).
+
+### Windows
+These are problems that were found and fixed during the 0.3 series. Current releases shouldn't show them, but if you're on an old build, or see something similar:
+
+- **"Fatal Error in Launcher … Unable to create process using …pythonw.exe":** an old installer baked in a build-machine path. Fixed in 0.3.0-beta.3; install a newer version.
+- **Generic window icon:** fixed in beta.5.
+- **Settings still shows the old version after updating:** fixed in beta.6 (old installs left two versions' metadata side by side). To check yourself:
+  ```powershell
+  Get-ChildItem -Recurse -Filter "it_toolbox-*.dist-info" "C:\Program Files\IT Toolbox"
+  & "C:\Program Files\IT Toolbox\python.exe" -c "from importlib import metadata; print(metadata.version('it-toolbox'))"
+  ```
+  There should be only one `dist-info` folder.
+- **The app closed for an update and never came back:** fixed in beta.8, but only if the app that *starts* the update is beta.8 or newer. Updating **from** beta.6 or beta.7 still runs their old code, so install the newer version manually once.
+- **A brief moment with no window during an update:** normal. The app has to quit so the installer can replace its files; a small installer progress window appears, then the new version starts.
+- **A just-published beta isn't offered:** GitHub's release list isn't always newest-first right after a publish. Fixed in beta.10 by comparing versions rather than trusting list order.
+
+## Collecting debug logs
+
+Set `IT_TOOLBOX_LOG_LEVEL=DEBUG` before launching.
+
+**Linux / macOS**
+```bash
+IT_TOOLBOX_LOG_LEVEL=DEBUG it-toolbox 2>&1 | tee ~/it-toolbox-debug.log
+```
+
+**Windows (PowerShell)**: use `python.exe`, not `pythonw.exe`, which has no console:
+```powershell
+$env:IT_TOOLBOX_LOG_LEVEL = "DEBUG"
+& "C:\Program Files\IT Toolbox\python.exe" -m it_toolbox 2>&1 | Tee-Object -FilePath "$env:TEMP\it-toolbox-debug.log"
+```
+
+Logging only works when you launch from a terminal; a Start Menu or desktop shortcut has nowhere to send it. `INFO` and `WARNING` are also accepted.
+
+> **Treat debug logs as sensitive.** At `DEBUG` level the embedded RDP client logs **every key it sends**, as a scancode and, for some keys, as the literal character (that's how symbol and keyboard-layout bugs get diagnosed), so a log from a session where you typed a password can contain it. Read the log and redact it before posting it anywhere public.
+
+When you file a bug, trim the log to the relevant part. It gets very large during an active RDP or SSH session.
+
+Report problems at [github.com/ryanvanmass/it-toolbox/issues](https://github.com/ryanvanmass/it-toolbox/issues).
