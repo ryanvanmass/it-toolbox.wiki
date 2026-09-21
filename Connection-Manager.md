@@ -41,10 +41,22 @@ Connections to Compute Engine VMs are tunneled through **Identity-Aware Proxy (I
 | **Connect via SSH** | Embedded terminal in a session tab. |
 | **Connect via SFTP** | Opens the [two-pane file client](Manual-Connections-and-SFTP#the-sftpftp-client) over the same IAP tunnel. |
 | **Turn On / Turn Off / Force Shutdown…** | Sends the request to Compute Engine; the tree then refreshes to show the transitional state. |
-| **Set Password…** | Windows VMs. Resets a local Windows account's password and shows the new login **once**. It is not stored anywhere. |
+| **Set Password…** | Windows VMs. Creates or resets a local Windows account and shows the new login **once**; it is not stored anywhere. It works by asking the Google guest agent inside the VM, so it can take a minute or more (progress shows in the status bar). See [Windows password reset](#windows-password-reset). |
 | **Upload Public Key…** | Linux VMs. Adds your SSH public key to the VM's instance metadata for a username you choose, preserving any other keys already there. |
 
 **Set Password…** appears for every VM except known-Linux ones, and **Upload Public Key…** for every VM except known-Windows ones. If the OS couldn't be detected, you get both.
+
+### Windows password reset
+
+**Set Password…** does what `gcloud compute reset-windows-password` does: it puts a one-time request (the account name and a throwaway public key, valid for five minutes) into the VM's `windows-keys` metadata, the **Google guest agent** inside the VM creates or resets the account and returns the new password encrypted to that key, and the app decrypts it. The private key never leaves the app. To work:
+
+- The VM must be **running**.
+- The **Google guest environment** must be installed and healthy in the Windows guest (it is on Google's Windows images).
+- Your account needs permission to **edit instance metadata** and to **read serial port output**.
+
+If the VM doesn't answer within three minutes the app says so. Other people's pending requests in the same metadata are left alone.
+
+> Builds before this was fixed always failed with a `404` on `…/resetWindowsPassword`, because the app called an API that doesn't exist. If you see that error, update.
 
 ### SSH details
 

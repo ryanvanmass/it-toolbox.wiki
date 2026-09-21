@@ -30,6 +30,13 @@ Your key probably isn't authorised on that VM. Right-click → **Upload Public K
 ### An instance action failed
 Power actions, **Set Password…** and **Upload Public Key…** show Google's error text in an *Instance action failed* dialog. It's usually a missing IAM permission on the project, or (for tunnels) a firewall that doesn't allow Google's IAP range. See [Connection Manager](Connection-Manager#how-gcp-connections-work).
 
+### Set Password… fails or hangs (GCP Windows VMs)
+- **`404 … /resetWindowsPassword`:** an old build called an API that doesn't exist. Update to a version with the fix ([details](Connection-Manager#windows-password-reset)).
+- **"…is TERMINATED / not running. Start it first":** the reset is carried out by an agent inside the running VM, so start the VM (**Turn On**) and try again.
+- **"…didn't answer within 180 seconds":** the Google guest agent isn't responding. Check the VM has finished booting and the Google guest environment is installed and running.
+- **"…guest agent couldn't reset the password: …":** that's the agent's own message (for example an account name Windows rejects).
+- **A `403`:** your account can't edit the VM's metadata or read its serial port output.
+
 ### QEMU / SPICE
 - **"Connect via SPICE" is not offered:** PyGObject and the SPICE client library aren't visible to Python. Install the system packages and, when running from source, create the venv with `--system-site-packages` ([QEMU and SPICE](QEMU-and-SPICE#requirements)).
 - **"No SPICE port available":** the VM was created with VNC graphics. Right-click → **Configure…** → **Display** and switch it to SPICE, then restart the VM.
