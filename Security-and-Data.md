@@ -48,7 +48,7 @@ Each is encrypted with [age](https://age-encryption.org) (via `pyrage`) **to you
 ## What is never stored
 
 - **A password you type into the RDP prompt:** it's used for that connection only. (To have a VM remember its RDP password, use *RDP Credentials…*, or *Set Password…*, which saves the new login for you. Both store it encrypted, as above.)
-- **The plain-text password from *Set Password…*:** it's shown once in a dialog and only its encrypted copy is kept.
+- **The plain-text password from *Set Password…*:** the dialog masks it and offers a **Copy Password** button, and only its encrypted copy is kept. Once you close the dialog the plain-text password can't be shown again. While it's on your clipboard, treat it like any copied password.
 - **Google credentials:** held by the **gcloud CLI** in its own store. The app asks gcloud for a fresh access token each time it needs one and never caches it.
 - **rclone remote credentials:** delegated to rclone's own config file, not the app's data folder.
 

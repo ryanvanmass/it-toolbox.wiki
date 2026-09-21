@@ -22,9 +22,9 @@ The embedded RDP client couldn't load FreeRDP's native libraries.
 - **Wrong symbols** (Shift+punctuation such as `"` or `:` typing the wrong character or nothing): change [Settings → RDP Keyboard Layout](Settings#rdp-keyboard-layout) to a layout the VM actually has.
 - **Desktop didn't resize:** right-click the RDP tab → **Refresh Resolution**.
 - **Slow redraw when resizing:** set a fixed resolution in [Settings → RDP Display](Settings#rdp-display).
-- **You need the password:** for Windows VMs in GCP, right-click → **Set Password…**. It shows the new login once and saves it for that VM, so later RDP connections sign in automatically ([details](Connection-Manager#saved-rdp-credentials)).
+- **You need the password:** for Windows VMs in GCP, right-click → **Set Password…**. It shows the new username once (the password is masked, with a **Copy Password** button) and saves the login for that VM, so later RDP connections sign in automatically ([details](Connection-Manager#saved-rdp-credentials)).
 - **It still asks for the password even though I saved one:** the saved password couldn't be decrypted, and the app falls back to the prompt without saying why. The usual causes are that your **SSH key is passphrase-protected** (the app doesn't ask for the passphrase for RDP passwords), the key was replaced since you saved it, or there's no SSH key in `~/.ssh`. Re-save it under **RDP Credentials…** after fixing the key, or use a key without a passphrase.
-- **"Couldn't save it as this VM's RDP login":** *Set Password…* worked, but the app couldn't store the login, usually because there's no SSH key to encrypt it with. The password is still shown in that dialog; copy it before closing.
+- **"Couldn't save it as this VM's RDP login":** *Set Password…* worked, but the app couldn't store the login, usually because there's no SSH key to encrypt it with. The password is still available in that dialog (masked): click **Copy Password** before closing it, because it can't be shown again.
 
 ### SSH to a GCP Linux VM is refused
 Your key probably isn't authorised on that VM. Right-click → **Upload Public Key…** and use the same username the app will connect with (the default username is set by right-clicking *Connection Manager* → *Set Default Username…*). Check which public key is being offered under [Settings → GCP SSH Key](Settings#gcp-ssh-key).

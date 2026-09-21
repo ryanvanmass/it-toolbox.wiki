@@ -41,7 +41,7 @@ Connections to Compute Engine VMs are tunneled through **Identity-Aware Proxy (I
 | **Connect via SSH** | Embedded terminal in a session tab. |
 | **Connect via SFTP** | Opens the [two-pane file client](Manual-Connections-and-SFTP#the-sftpftp-client) over the same IAP tunnel. |
 | **Turn On / Turn Off / Force Shutdown…** | Sends the request to Compute Engine; the tree then refreshes to show the transitional state. |
-| **Set Password…** | Windows VMs. Creates or resets a local Windows account and shows the new login **once**, and **saves it as this VM's RDP credentials** so Connect via RDP signs in automatically. It works by asking the Google guest agent inside the VM, so it can take a minute or more (progress shows in the status bar). See [Windows password reset](#windows-password-reset). |
+| **Set Password…** | Windows VMs. Creates or resets a local Windows account and shows the new username **once** with the password **masked** and a **Copy Password** button, and **saves the login as this VM's RDP credentials** so Connect via RDP signs in automatically. It works by asking the Google guest agent inside the VM, so it can take a minute or more (progress shows in the status bar). See [Windows password reset](#windows-password-reset). |
 | **RDP Credentials…** | Set or clear the username and password Connect via RDP uses for **this VM**. See [Saved RDP credentials](#saved-rdp-credentials). |
 | **Upload Public Key…** | Linux VMs. Adds your SSH public key to the VM's instance metadata for a username you choose, preserving any other keys already there. |
 
@@ -63,7 +63,7 @@ If the VM doesn't answer within three minutes the app says so. Other people's pe
 
 Each VM can remember its own RDP login, so **Connect via RDP** signs in without asking. There are two ways it gets set:
 
-- **Automatically**, after a successful **Set Password…**: the new username and password are saved for that VM. The result dialog says so. (If saving fails, for example because you have no SSH key, the dialog still shows you the password, with a note that it wasn't saved.)
+- **Automatically**, after a successful **Set Password…**: the new username and password are saved for that VM. The result dialog says so. The password is **never printed**: it shows as a row of dots, and **Copy Password** puts the real one on your clipboard (the button reads "Copied ✓" briefly). There is no "show" option, so copy it and paste it where you need it, and remember the clipboard keeps it until you copy something else. (If saving fails, for example because you have no SSH key, the dialog still gives you the masked, copyable password, with a note that it wasn't saved.)
 - **By hand**, with **RDP Credentials…**: enter a username and, optionally, a password. Leave the password blank to be prompted each time. If you already have a saved password, leaving it blank keeps it, **unless you change the username**, in which case the old password is dropped because it belonged to the old account. **Clear Saved Credentials** removes everything for that VM.
 
 Details:
