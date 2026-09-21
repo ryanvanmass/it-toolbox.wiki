@@ -37,11 +37,12 @@ Connections to Compute Engine VMs are tunneled through **Identity-Aware Proxy (I
 
 | Action | Notes |
 |---|---|
-| **Connect via RDP** | Embedded RDP client in a session tab. Prompts for the password every time; it is never stored. |
+| **Connect via RDP** | Embedded RDP client in a session tab. Signs in with this VM's saved RDP credentials if it has them (see **RDP Credentials…** below); otherwise it prompts for the password, and what you type there is not saved. |
 | **Connect via SSH** | Embedded terminal in a session tab. |
 | **Connect via SFTP** | Opens the [two-pane file client](Manual-Connections-and-SFTP#the-sftpftp-client) over the same IAP tunnel. |
 | **Turn On / Turn Off / Force Shutdown…** | Sends the request to Compute Engine; the tree then refreshes to show the transitional state. |
-| **Set Password…** | Windows VMs. Creates or resets a local Windows account and shows the new login **once**; it is not stored anywhere. It works by asking the Google guest agent inside the VM, so it can take a minute or more (progress shows in the status bar). See [Windows password reset](#windows-password-reset). |
+| **Set Password…** | Windows VMs. Creates or resets a local Windows account and shows the new login **once**, and **saves it as this VM's RDP credentials** so Connect via RDP signs in automatically. It works by asking the Google guest agent inside the VM, so it can take a minute or more (progress shows in the status bar). See [Windows password reset](#windows-password-reset). |
+| **RDP Credentials…** | Set or clear the username and password Connect via RDP uses for **this VM**. See [Saved RDP credentials](#saved-rdp-credentials). |
 | **Upload Public Key…** | Linux VMs. Adds your SSH public key to the VM's instance metadata for a username you choose, preserving any other keys already there. |
 
 **Set Password…** appears for every VM except known-Linux ones, and **Upload Public Key…** for every VM except known-Windows ones. If the OS couldn't be detected, you get both.
@@ -57,6 +58,20 @@ Connections to Compute Engine VMs are tunneled through **Identity-Aware Proxy (I
 If the VM doesn't answer within three minutes the app says so. Other people's pending requests in the same metadata are left alone.
 
 > Builds before this was fixed always failed with a `404` on `…/resetWindowsPassword`, because the app called an API that doesn't exist. If you see that error, update.
+
+### Saved RDP credentials
+
+Each VM can remember its own RDP login, so **Connect via RDP** signs in without asking. There are two ways it gets set:
+
+- **Automatically**, after a successful **Set Password…**: the new username and password are saved for that VM. The result dialog says so. (If saving fails, for example because you have no SSH key, the dialog still shows you the password, with a note that it wasn't saved.)
+- **By hand**, with **RDP Credentials…**: enter a username and, optionally, a password. Leave the password blank to be prompted each time. If you already have a saved password, leaving it blank keeps it, **unless you change the username**, in which case the old password is dropped because it belonged to the old account. **Clear Saved Credentials** removes everything for that VM.
+
+Details:
+
+- Saved logins are **per VM** (project, zone and name) and apply to **RDP only**; SSH and SFTP are unaffected.
+- The password is stored **encrypted to your SSH key**, never as plain text ([Security and Data](Security-and-Data#what-is-encrypted)).
+- If the saved password can't be decrypted (no SSH key, the key was replaced, or your SSH key is **passphrase-protected**), the app quietly falls back to the normal password prompt. It won't ask for your key's passphrase for this.
+- A saved **username** is used even without a saved password, and the prompt then asks only for the password.
 
 ### SSH details
 

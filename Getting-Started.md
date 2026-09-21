@@ -33,7 +33,7 @@ The first time you sign in, a dialog asks which GCP projects to show. Accounts c
 
 Things that may prompt you:
 
-- **RDP** asks for the password each time. It is not stored.
+- **RDP** asks for the password unless the VM has saved RDP credentials. **Set Password…** saves the new login automatically, and **RDP Credentials…** lets you enter one yourself ([details](Connection-Manager#saved-rdp-credentials)). A password you type into the prompt is not saved.
 - **SSH** connects as your **default username** (set it via right-click on *Connection Manager* → *Set Default Username…*). If your key isn't authorised on the VM yet, use *Upload Public Key…* first.
 
 See [Connection Manager](Connection-Manager) for the details of each action.

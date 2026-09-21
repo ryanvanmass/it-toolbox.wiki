@@ -18,6 +18,7 @@ Installing, updating or uninstalling **never touches** this folder. Files includ
 |---|---|
 | `selected_projects.json` | Which GCP projects you chose to show |
 | `manual_connections.json` | Manual connections (passwords **encrypted**) |
+| `instance_rdp_credentials.json` | Per-VM RDP logins for GCP VMs: username, and password **encrypted** |
 | `qemu_hosts.json` | Registered libvirt hosts and their Deploy VM defaults |
 | `qemu_vm_ip_overrides.json` | Guest IPs you set by hand |
 | `instance_ssh_username_overrides.json` | The username you granted access under, per GCP VM |
@@ -29,23 +30,25 @@ On Windows, downloaded FreeRDP DLLs live in `%LOCALAPPDATA%\it-toolbox\freerdp`.
 
 ## What is encrypted
 
-Three kinds of secret are stored by the app, and none in plaintext:
+Four kinds of secret are stored by the app, and none in plaintext:
 
 - the **JumpCloud API key**
 - **GL.iNet router passwords**
 - **manual-connection passwords**
+- **saved RDP passwords for GCP VMs** (set by *Set Password…* or *RDP Credentials…*)
 
 Each is encrypted with [age](https://age-encryption.org) (via `pyrage`) **to your SSH key**, by default one from `~/.ssh` (ed25519 or RSA). Consequences:
 
-- You need an SSH key pair for these features. Without one there's nothing to encrypt to.
-- Decryption happens only when the secret is actually needed (opening a router's dashboard, connecting to a manual host), not when lists load. So **browsing the tree never prompts for a passphrase**.
-- If your private key is **passphrase-protected**, you're asked for the passphrase at that moment. If you lose or replace the key, the stored secrets can't be recovered; re-enter them.
-- Anyone who can read your private key can decrypt them. This protects against casual file access and accidental sharing of the data folder, not against someone who has your `~/.ssh` and its passphrase.
+- You need an SSH key pair for these features. Without one there's nothing to encrypt to, and the app tells you rather than storing anything unencrypted.
+- Decryption happens only when the secret is actually needed (opening a router's dashboard, connecting to a manual host or a VM over RDP), not when lists load. So **browsing the tree never prompts for a passphrase**.
+- **Passphrase-protected SSH keys:** encrypting only needs your *public* key, so saving always works. Decrypting needs the private key. The JumpCloud key prompts you for the passphrase. For router, manual-connection and RDP passwords the app does **not** ask for it: it falls back to its normal password prompt, so a saved password is of no use to you if your key has a passphrase.
+- If you lose or replace your SSH key, the stored secrets can't be recovered; re-enter them.
+- Anyone who can read your private key (and its passphrase, if any) can decrypt them. This protects against casual file access and accidental sharing of the data folder, not against someone who has your `~/.ssh`.
 
 ## What is never stored
 
-- **RDP passwords for GCP VMs:** you're prompted on every connection.
-- **Passwords from *Set Password…*:** shown once in a dialog.
+- **A password you type into the RDP prompt:** it's used for that connection only. (To have a VM remember its RDP password, use *RDP Credentials…*, or *Set Password…*, which saves the new login for you. Both store it encrypted, as above.)
+- **The plain-text password from *Set Password…*:** it's shown once in a dialog and only its encrypted copy is kept.
 - **Google credentials:** held by the **gcloud CLI** in its own store. The app asks gcloud for a fresh access token each time it needs one and never caches it.
 - **rclone remote credentials:** delegated to rclone's own config file, not the app's data folder.
 
