@@ -33,7 +33,7 @@ New remotes appear under **Remotes**. Right-click a remote → **Remove** to del
 | **Upload ▾** | **Upload Files…** or **Upload Folder…** into the current folder. |
 | Right-click an entry | **Download** (files) or **Delete** (files and folders, after a confirmation that says it can't be undone). |
 
-Operations run in the background, so the tab stays responsive during long transfers.
+Operations run in the background, so the tab stays responsive during long transfers. Each one reports in the window's **status bar** (bottom left): what's running (for example *Uploading report.pdf to gdrive:Docs…* or *Mounting gdrive…*), then a short result for a few seconds before it returns to *Ready*. Loading remotes, listing folders, downloads, uploads, deletes, mounting, unmounting and removing remotes all show there.
 
 ## Mount a remote locally
 
@@ -47,7 +47,7 @@ While it's mounted the remote shows as **`name (mounted)`** (hover for the path)
 Things to know:
 
 - **It needs a FUSE layer**, which your OS may not have: `fuse3` on Linux, **macFUSE** or **FUSE-T** on macOS, **[WinFsp](https://winfsp.dev/rel/)** on Windows. If it's missing, the app tells you which one to install instead of trying.
-- **Saving a file uploads it in the background, after you close it.** Unmounting waits for those uploads to finish first, and the remote shows *finishing uploads…* meanwhile, so don't worry if Unmount takes a few seconds after a big save.
+- **Saving a file uploads it in the background, after you close it.** Unmounting waits for those uploads to finish first, and the remote shows *finishing uploads…* meanwhile (the status bar says so too), so don't worry if Unmount takes a few seconds after a big save.
 - **Mounts last only as long as the app.** Quitting IT Toolbox unmounts everything (waiting up to 60 seconds for pending uploads). Removing a mounted remote unmounts it first.
 
 ## Cloud Storage vs. the GCS bucket browser
