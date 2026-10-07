@@ -45,7 +45,7 @@ Widgets report failed background calls with a **blocking modal `QMessageBox.warn
 2. **Wait for background work you started** (`qtbot.waitUntil(...)`) rather than ending the test with tasks in flight. A task that outlives its test can run *after* `monkeypatch` has undone your mock, hit the real function, and report the error into a *different* test.
 3. If a test expects a dialog, patch it yourself (`monkeypatch.setattr(module.QMessageBox, "warning", ...)`).
 
-> **Heads-up:** pull request **#74** adds `tests/conftest.py`, which enforces rules 1 and 2 automatically (drains in-flight background tasks before mocks are undone, and makes an unmocked `QMessageBox` call fail with a clear message instead of blocking). If your checkout has no `tests/conftest.py`, that PR hasn't landed yet and you must follow the rules by hand. *(Update or remove this note once it's merged.)*
+`tests/conftest.py` enforces rules 1 and 2 automatically with two autouse fixtures: one drains in-flight background tasks **before** the test's mocks are undone, and one makes an unmocked `QMessageBox.warning/critical/information/question/about` raise an `AssertionError` naming the call, instead of blocking. A test that expects a dialog still patches it itself, and that patch wins. If you see that assertion, something in your test reached a real error path it didn't mock.
 
 ## Conventions
 

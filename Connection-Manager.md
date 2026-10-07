@@ -5,11 +5,15 @@ Connection Manager is the module for reaching machines. Its sidebar tree groups 
 | Root | Shows | Appears when |
 |---|---|---|
 | **GCP** | Your Google Cloud projects → VMs and Buckets | you're signed in to gcloud (see [Getting Started](Getting-Started#sign-in-to-google-cloud)) |
-| **QEMU** | libvirt hosts and their VMs | `virsh` is installed. See [QEMU and SPICE](QEMU-and-SPICE) |
+| **QEMU** | libvirt hosts and their VMs | `virsh` is installed (on Windows: the Linux tools are set up). See [QEMU and SPICE](QEMU-and-SPICE) |
 | **Manual** | Hosts you registered yourself | always. See [Manual Connections and SFTP](Manual-Connections-and-SFTP) |
 | **GL.iNet** | GL.iNet routers you registered | `python-glinet` is installed. See [GL.iNet Dashboard](GL.iNet-Dashboard) |
 
 This page covers the **GCP** family and the sessions every family shares.
+
+## Filtering the tree
+
+The **Filter connections…** box above the tree narrows it as you type (case-insensitive, matching any part of a name). A project or host stays visible when anything under it matches, and when a project or host's own name matches, everything under it is shown. Clear the box to get the full tree back.
 
 ## How GCP connections work
 

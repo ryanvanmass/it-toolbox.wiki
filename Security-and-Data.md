@@ -24,9 +24,13 @@ Installing, updating or uninstalling **never touches** this folder. Files includ
 | `instance_ssh_username_overrides.json` | The username you granted access under, per GCP VM |
 | `glinet_hosts.json` | GL.iNet routers (passwords **encrypted**) |
 | `jumpcloud_api_key.age` | Your JumpCloud API key, **encrypted** |
+| `pre-restore-backups/` | The safety zip of your previous config, written each time you **Restore Config…** |
+| `wsl/` | (Windows) The app's WSL distro disk and its version marker |
 | a few small single-value files | Default username, RDP resolution and keyboard layout, double-click action, terminal font size, rclone location, SSH-key choices, the pre-release update toggle |
 
 On Windows, downloaded FreeRDP DLLs live in `%LOCALAPPDATA%\it-toolbox\freerdp`.
+
+**Config backups** (Settings → General → Backup & Restore) contain every flat file in the table above, with secrets still **encrypted** exactly as on disk; a backup never contains a plaintext secret. They don't include the subfolders (downloaded tools, the WSL distro, earlier safety backups) or rclone's config. Store the zip like any other file holding your connection list.
 
 ## What is encrypted
 
@@ -56,9 +60,12 @@ Each is encrypted with [age](https://age-encryption.org) (via `pyrage`) **to you
 
 - **Upload Public Key…** adds your SSH public key to a VM's instance metadata. It stays there, and grants access, until someone removes it in Google Cloud.
 - **SSH gateway passwords** (Manual connections) are passed to `ssh` through a short-lived, owner-only helper script (`SSH_ASKPASS`) plus an environment variable of the `ssh` process, so they aren't typed into a terminal. The helper is a temporary file.
+- **SSH keys and the WSL distro (Windows):** if you set up [Linux tools](Settings#linux-tools-wsl), your `%USERPROFILE%\.ssh\id_*` private keys and `known_hosts` are **copied into the app's WSL distro** (at setup, at each app start, and on *Copy SSH Keys into WSL*) so `qemu+ssh://` works from there. Anyone with access to your WSL distros can read them, just as with `~/.ssh` on Windows. **Remove Linux Tools** deletes that copy. The app talks to its helper inside the distro over `127.0.0.1` with a per-session token, and connection details are passed in that channel rather than on a command line.
+- **Recovery keys (JumpCloud):** Identity Management shows a device's escrowed disk-encryption recovery key in its detail panel to anyone using your API key. It isn't stored by the app.
+- **Cloud Storage mounts** run `rclone mount` with rclone's control API on a random `127.0.0.1` port, protected by a random per-mount password passed through the environment (not the command line). Mounts end when the app quits.
 - **SFTP host keys** are read from and (on your confirmation) added to `~/.ssh/known_hosts`. SFTP over a GCP IAP tunnel skips host-key checking because the local tunnel port has no host identity.
 - **GL.iNet SSL verification** is off by default because routers use self-signed certificates. Turn it on if yours has a trusted certificate.
-- **FreeRDP DLL fetch (Windows)** downloads a prebuilt bundle from a URL hard-coded in `scripts/fetch_freerdp_windows.ps1`, not from GitHub. Read that script, or build the DLLs yourself with vcpkg ([Settings](Settings#freerdp-windows)).
+- **FreeRDP DLL fetch (Windows)** downloads a prebuilt bundle from a URL hard-coded in `fetch_freerdp_windows.ps1` (in the repository's `src/it_toolbox/resources/scripts/`), not from GitHub. Read that script, or build the DLLs yourself with vcpkg ([Settings](Settings#freerdp-windows)).
 - **`python-glinet` is GPLv3** and is deliberately not bundled, so IT Toolbox (Apache-2.0) never distributes GPL code. If you install it, that's your decision under its licence.
 
 ## Network destinations
@@ -67,11 +74,11 @@ Useful for firewall or proxy allow-lists:
 
 | Destination | Used for |
 |---|---|
-| Google Cloud APIs (`*.googleapis.com`) | Listing projects, VMs and buckets; power actions; password reset; metadata |
+| Google Cloud APIs (`*.googleapis.com`) | Listing projects, VMs and buckets; power actions; password reset; metadata; IAM policies and role titles (Identity Management); `gcloud components update` |
 | `tunnel.cloudproxy.app` | IAP TCP tunneling for RDP/SSH/SFTP to GCP VMs |
 | `accounts.google.com` and friends | The gcloud browser sign-in (performed by the gcloud CLI) |
 | `console.jumpcloud.com` | JumpCloud Identity Management |
-| `api.github.com`, `github.com` | Update checks and (Windows) installer download |
+| `api.github.com`, `github.com` | Update checks, (Windows) installer download, and (Windows) the Linux tools distro download |
 | `downloads.rclone.org` | Only if you click **Download rclone…** |
 | the host in `fetch_freerdp_windows.ps1` | Only if you click **Fetch FreeRDP DLLs** |
 | your own hosts | QEMU (`virsh` over SSH), Manual connections, GL.iNet routers, rclone remotes |

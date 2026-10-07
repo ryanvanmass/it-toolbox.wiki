@@ -24,6 +24,8 @@ sudo rpm -i it-toolbox-*.rpm       # Fedora
 
 The installer bundles Python and every dependency. Your settings live outside the install folder, so updating or reinstalling never touches them.
 
+**QEMU/libvirt and SPICE on Windows** need a one-time setup in **Settings → Integrations → Linux tools (WSL)**. See [QEMU and SPICE](QEMU-and-SPICE#windows).
+
 **Embedded RDP on Windows** also needs the FreeRDP 3 DLLs. In the app, open **Settings → Remote Desktop → FreeRDP (Windows)** and click **Fetch FreeRDP DLLs**. See [Settings](Settings#freerdp-windows) for what that does and how to build the DLLs yourself instead.
 
 ## From source (any platform)
@@ -51,9 +53,11 @@ None of these are needed to start the app. Each unlocks a feature, and **Setting
 |---|---|---|
 | **gcloud CLI** | Signing in to Google Cloud, and everything under the GCP tree | [cloud.google.com/sdk/docs/install](https://cloud.google.com/sdk/docs/install) |
 | **rclone** | The whole [Cloud Storage](Cloud-Storage) module | [rclone.org/downloads](https://rclone.org/downloads/) (or set its location in the app) |
-| **libvirt / `virsh`** | The QEMU root in Connection Manager | your distro's `libvirt-client` |
+| **libvirt / `virsh`** | The QEMU root in Connection Manager | Linux: your distro's `libvirt-client`. Windows: Settings → Linux tools (WSL) |
 | **`virt-install`** | "Deploy VM…" on QEMU hosts | your distro's `virt-install` |
-| **spice-gtk + PyGObject** | Embedded SPICE console (Linux only) | Fedora: `python3-gobject` + `spice-glib`. Debian/Ubuntu: `python3-gi` + `gir1.2-spiceclientglib-2.0` |
+| **FUSE layer** | **Mount Locally** in Cloud Storage | Linux: `fuse3`. macOS: macFUSE or FUSE-T. Windows: [WinFsp](https://winfsp.dev/rel/) |
+| **WSL2** | QEMU/libvirt and SPICE on Windows | Settings → Linux tools (WSL) → **Install WSL…** |
+| **spice-gtk + PyGObject** | Embedded SPICE console (Linux; on Windows it's inside the Linux tools) | Fedora: `python3-gobject` + `spice-glib`. Debian/Ubuntu: `python3-gi` + `gir1.2-spiceclientglib-2.0` |
 | **FreeRDP 3** | Embedded RDP | Linux: your distro's `freerdp` 3.x package. Windows: see above |
 | **python-glinet** | The [GL.iNet Dashboard](GL.iNet-Dashboard) | `pip install python-glinet` (see the licensing note on that page) |
 
@@ -70,6 +74,6 @@ Tick **Include pre-release (beta) updates** if you want to be offered betas.
 ## Uninstalling
 
 - **Linux:** `sudo dpkg -r it-toolbox` or `sudo rpm -e it-toolbox`.
-- **Windows:** Apps & features → IT Toolbox.
+- **Windows:** Apps & features → IT Toolbox. This also removes the app's `it-toolbox` WSL distro, if you set one up.
 
-Neither removes your settings; delete the data folder yourself if you want them gone ([Security and Data](Security-and-Data#where-your-data-lives) lists where).
+Neither removes your settings (use **Settings → General → Backup & Restore** first if you want a copy); delete the data folder yourself if you want them gone ([Security and Data](Security-and-Data#where-your-data-lives) lists where).

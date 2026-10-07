@@ -1,6 +1,6 @@
 # Settings
 
-Settings is one page with four categories, listed under **Settings** in the sidebar: **General**, **Integrations**, **Remote Desktop** and **Terminal**. Preference dropdowns save **as soon as you change them**; there is no Save button. Sign-in, key and location settings act when you click their buttons.
+Settings is one page with four categories, listed under **Settings** in the sidebar: **General**, **Integrations**, **Remote Desktop** and **Terminal**. Preference dropdowns save **as soon as you change them**; there is no Save button. Sign-in, key, location, update and backup settings act when you click their buttons.
 
 ## General
 
@@ -16,6 +16,15 @@ Shows the installed version and lets you check for a newer one against the proje
 
 What double-clicking a **GCP VM** does when the app can't tell its OS from the boot disk: **Ask each time** (default), **RDP** or **SSH**. It doesn't affect VMs with a detected OS, manual connections (they use their own kind) or QEMU VMs (always SPICE).
 
+### Backup & Restore
+
+Saves the app's configuration to a zip, or restores it from one, for moving to a new machine or keeping a copy.
+
+- **Back Up Config…** writes `it-toolbox-config-<date>.zip` with your connections, hosts, overrides, preferences and saved secrets.
+- **Restore Config…** checks the zip is a valid backup before changing anything, asks you to confirm, then **replaces** your current config with the backup's (settings that weren't in the backup are removed, not merged). Your current config is saved to a safety zip first, and the status line says where. **Restart IT Toolbox** afterwards to apply it.
+
+Saved passwords and the JumpCloud API key stay **encrypted to your SSH key** inside the backup, so on another machine they only work if that machine has the same SSH key. Otherwise re-enter them. rclone remotes (they live in rclone's own config) and downloaded tools (rclone, FreeRDP DLLs, the WSL distro) aren't included.
+
 ## Integrations
 
 Each section reports whether the tool is set up.
@@ -26,7 +35,9 @@ Whether `rclone` was found and where. **Set/Change rclone Location…** points t
 
 ### gcloud
 
-Whether the gcloud CLI is installed and which account is signed in. **Sign In…** starts the browser sign-in; **Sign Out** revokes it. **This is the only place to sign in to Google Cloud.** Connection Manager reacts immediately (the GCP tree appears or clears) with no restart. See [Getting Started](Getting-Started#sign-in-to-google-cloud).
+Whether the gcloud CLI is installed and which account is signed in. **Sign In…** starts the browser sign-in; **Sign Out** revokes it. **This is the only place to sign in to Google Cloud.** Connection Manager and Identity Management react immediately (the GCP tree appears or clears) with no restart.
+
+The section also shows the installed gcloud version and an **Update gcloud** button. It runs `gcloud components update` in the background (it can take minutes, and shows the time elapsed) and reports the new version, or *already up to date*. If gcloud came from a package manager (dnf, apt, snap, Homebrew), it can't update itself, so the section shows the package-manager command to run instead. On Windows, an all-users install under `Program Files` may need the app run as administrator; otherwise you get *Couldn't update gcloud: …* with gcloud's message. See [Getting Started](Getting-Started#sign-in-to-google-cloud).
 
 ### GCP SSH Key
 
@@ -38,7 +49,22 @@ Whether an API key is configured, with **Set/Change JumpCloud API Key…** (whic
 
 ### QEMU / libvirt
 
-Whether `virsh` was found (needed for the QEMU root) and whether `virt-install` was found (needed for *Deploy VM…*), with install hints such as `sudo apt install libvirt-clients` / `virtinst` or `sudo dnf install libvirt-client` / `virt-install`. On anything other than Linux this section just says *Not applicable on this platform* (the QEMU root in Connection Manager still appears anywhere `virsh` is found on the PATH). See [QEMU and SPICE](QEMU-and-SPICE).
+Whether `virsh` was found (needed for the QEMU root) and whether `virt-install` was found (needed for *Deploy VM…*), with install hints such as `sudo apt install libvirt-clients` / `virtinst` or `sudo dnf install libvirt-client` / `virt-install`. On **Windows** it instead says whether QEMU is available through the Linux tools below. On macOS it says *Not applicable on this platform*. See [QEMU and SPICE](QEMU-and-SPICE).
+
+### Linux tools (WSL)
+
+**Windows only.** QEMU/libvirt, Deploy VM and the embedded SPICE console run inside a small Linux distro (named `it-toolbox`) that the app installs and manages under WSL2. This section sets it up:
+
+| Button | What it does |
+|---|---|
+| **Install WSL…** | Shown if WSL itself is missing. Asks first, then installs WSL; this needs administrator access and usually a restart. |
+| **Set Up Linux Tools** | Downloads the distro (about 80 MB, from this project's GitHub releases, checked against its published SHA-256) and imports it. |
+| **Update Linux Tools** | Shown when an app update needs a newer distro. Features that use it are unavailable until you click it. |
+| **Check Tools** | Runs each tool's check inside the distro, including the app ↔ WSL helper connection, and lists the results. |
+| **Copy SSH Keys into WSL** | Copies `%USERPROFILE%\.ssh\id_*` and `known_hosts` into the distro so `qemu+ssh://` hosts work. This also happens at setup and each time the app starts. |
+| **Remove Linux Tools** | Unregisters the distro. It holds nothing that isn't regenerated, so removing and setting up again is a safe reset. |
+
+On Linux and macOS it says *Not applicable on this platform*. See [QEMU and SPICE on Windows](QEMU-and-SPICE#windows).
 
 ### GL.iNet
 
@@ -61,7 +87,7 @@ The keyboard layout the app declares to the RDP server. **English (US)** works f
 
 Embedded RDP needs FreeRDP 3's native libraries. Windows doesn't ship them and FreeRDP publishes no official prebuilt Windows DLLs, so this section shows whether they loaded (*FreeRDP libraries loaded: embedded RDP is available*) and offers **Fetch FreeRDP DLLs**.
 
-**What Fetch does:** it runs the repository's `scripts/fetch_freerdp_windows.ps1`, which downloads a prebuilt DLL bundle from a URL set in that script, unpacks it to a per-user folder under `%LOCALAPPDATA%\it-toolbox\freerdp`, and sets the `IT_TOOLBOX_FREERDP_DIR` environment variable to point at it. That download is **not from GitHub**, so review the script's `Source` parameter and decide whether you're comfortable with it.
+**What Fetch does:** it runs `fetch_freerdp_windows.ps1`, shipped inside the app (`it_toolbox/resources/scripts/` in the repository), which downloads a prebuilt DLL bundle from a URL set in that script, unpacks it to a per-user folder under `%LOCALAPPDATA%\it-toolbox\freerdp`, and sets the `IT_TOOLBOX_FREERDP_DIR` environment variable to point at it. That download is **not from GitHub**, so review the script's `Source` parameter and decide whether you're comfortable with it.
 
 **Building your own instead:** install Visual Studio Build Tools with the C++ workload and [vcpkg](https://github.com/microsoft/vcpkg), run `vcpkg install freerdp[client]:x64-windows`, and set `IT_TOOLBOX_FREERDP_DIR` to `<vcpkg root>\installed\x64-windows\bin` (the folder containing `freerdp3.dll`, `freerdp-client3.dll` and `winpr3.dll`). The repo's `docs/windows-freerdp-setup.md` has the full walkthrough. The section shows *Not applicable on this platform* on Linux and macOS (install FreeRDP 3 from your distro instead).
 

@@ -4,6 +4,8 @@ Connection Manager can manage VMs on **QEMU/libvirt** hosts: see their state, co
 
 ## Requirements
 
+On **Windows**, skip this list: see [Windows](#windows) below.
+
 - **`virsh`** on your PATH. Without it the **QEMU** root doesn't appear at all. (Settings → Integrations → *QEMU / libvirt* shows whether it was found.)
 - **`virt-install`** for *Deploy VM…*. Without it that menu item is shown greyed out.
 - **For the embedded SPICE console (Linux only):** the GObject-Introspection SPICE client library and PyGObject, which come from your system package manager and can't be installed from PyPI:
@@ -13,7 +15,24 @@ Connection Manager can manage VMs on **QEMU/libvirt** hosts: see their state, co
   When running from source, the venv must be able to see system packages: create it with `python -m venv --system-site-packages .venv`, or set `include-system-site-packages = true` in an existing `.venv/pyvenv.cfg`. Without SPICE support, *Connect via SPICE* isn't offered.
 - Your user needs permission to run `virsh` against the host (on Linux, typically membership in the `libvirt` group for local hosts, or working SSH access for remote ones).
 
-SPICE is **Linux-only** by design: the SPICE client stack is GTK-based and wasn't taken on for Windows or macOS.
+## Windows
+
+The QEMU tree, power actions, Deploy VM, Configure and the embedded SPICE console also work on Windows. They run inside a small Linux distro the app installs and manages under **WSL2**, so you don't install `virsh` or SPICE yourself, and the console still opens in a normal tab.
+
+1. Open **Settings → Integrations → Linux tools (WSL)**.
+2. If WSL isn't installed, click **Install WSL…** (needs administrator access and usually a restart).
+3. Click **Set Up Linux Tools**. It's a one-time download of about 80 MB.
+4. Optionally click **Check Tools** to confirm everything inside the distro works.
+
+After that the QEMU root appears in Connection Manager as it does on Linux. Notes:
+
+- The distro has its own `~/.ssh`. For `qemu+ssh://` hosts, the app copies your Windows SSH keys (`%USERPROFILE%\.ssh\id_*`) and `known_hosts` into it at setup and at every app start; use **Copy SSH Keys into WSL** after adding a key. Keys that only exist in the Windows ssh-agent aren't copied.
+- The first QEMU action after a reboot can take a few seconds while the distro starts (the app starts it in the background at launch).
+- Uninstalling IT Toolbox removes the distro too. You can open a shell in it with `wsl -d it-toolbox`, and it also shows in [Shell Launcher](Shell-Launcher).
+
+This was verified on Linux with a container standing in for WSL, rendering a real VM's console through the same helper. It has **not been run on a real Windows machine yet**. See [Known Limitations](Known-Limitations).
+
+macOS has no QEMU or SPICE support.
 
 ## Register a host
 
@@ -74,4 +93,4 @@ The repository's `docs/qemu-vm-provisioning-status.md` has the engineering detai
 
 ## Verification status
 
-The maintainers' notes record this being exercised against real libvirt/QEMU hosts on Linux, not just mocked. The guest-IP discovery parsing was checked against mocked `virsh` output, not a live guest. See [Known Limitations](Known-Limitations).
+The maintainers' notes record this being exercised against real libvirt/QEMU hosts on Linux, not just mocked. The Windows route is unverified on real Windows (see [above](#windows)). The guest-IP discovery parsing was checked against mocked `virsh` output, not a live guest. See [Known Limitations](Known-Limitations).

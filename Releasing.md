@@ -63,3 +63,17 @@ A pre-release tag like `0.3.0-beta.1` becomes `0.3.0b1` in the wheel filename (P
 ## Windows update testing checklist
 
 Run this on a real Windows machine for each beta: install, launch from the Start Menu, check the icon and the version in Settings → App Updates, then exercise the in-app update loop itself (tick pre-release updates → Check → Download & Install → UAC → new version relaunches). The history of what this has caught is in [Troubleshooting](Troubleshooting#windows).
+
+## WSL rootfs releases (Windows Linux tools)
+
+On Windows, QEMU/libvirt and SPICE run in an app-managed WSL distro whose root filesystem is published **separately** from app releases, on its own `wsl-rootfs-<N>` tags (`wsl-rootfs-1` is the current one). Cut a new one only when `src/it_toolbox/core/linux_tools.py` gains a package or the Debian base needs refreshing:
+
+1. Bump `ROOTFS_VERSION` in `src/it_toolbox/core/wsl_distro.py` to N in the same PR as the registry change. `package-wsl.yml` builds and smoke-tests the image on that PR.
+2. After merging, tag and push: `git tag wsl-rootfs-N && git push origin wsl-rootfs-N`. The workflow publishes `it-toolbox-wsl-rootfs-N.tar.gz` and its `.sha256` as a pre-release that's never marked latest, so the app's update checker ignores it.
+3. Publish the rootfs **before** the app release that expects it: an app with `ROOTFS_VERSION = N` downloads `wsl-rootfs-N` as soon as a user clicks *Set Up / Update Linux Tools*.
+
+To build it locally: `packaging/wsl/build.sh N` (podman or docker); the output lands in `dist/wsl/`.
+
+## Release notes for betas
+
+GitHub's auto-generated notes only list merged PRs, and betas are usually built from branches that haven't merged yet. After a beta build, rewrite its release notes by hand so they describe what's actually in it.

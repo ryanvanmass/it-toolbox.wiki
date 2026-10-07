@@ -23,7 +23,7 @@ Terminal text size is set in [Settings → Terminal Font Size](Settings#terminal
 
 - Command Prompt (`cmd.exe`) and Windows PowerShell (`powershell.exe`) always.
 - PowerShell 7 (`pwsh.exe`) and **Git Bash**, when found.
-- One **WSL: `<distro>`** entry per installed WSL distribution.
+- One **WSL: `<distro>`** entry per installed WSL distribution. That includes `it-toolbox`, the app's own distro, if you've set up [Linux tools](Settings#linux-tools-wsl).
 
 ## Verification status
 

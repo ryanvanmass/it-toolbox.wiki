@@ -1,6 +1,6 @@
 # Troubleshooting
 
-Start with **Settings → Integrations**. It reports whether each external tool (rclone, gcloud, `virsh`, `virt-install`, `python-glinet`) was found, and it's the quickest way to see why a feature is missing. Note that the app generally looks for tools **when it starts**, so after installing one, restart IT Toolbox.
+Start with **Settings → Integrations**. It reports whether each external tool (rclone, gcloud, `virsh`, `virt-install`, `python-glinet`, and on Windows the Linux tools) was found, and it's the quickest way to see why a feature is missing. Note that the app generally looks for tools **when it starts**, so after installing one, restart IT Toolbox.
 
 ## Connection Manager
 
@@ -10,13 +10,14 @@ Start with **Settings → Integrations**. It reports whether each external tool 
 - **You're signed in but see no projects.** The tree only shows projects you selected. Right-click the **GCP** root → **Select Projects…**. If you dismissed the first-run selection dialog, none are selected.
 
 ### The QEMU or GL.iNet root is missing
-- **QEMU** appears only when `virsh` is on your PATH (install `libvirt-client` / `libvirt-clients`, then restart the app).
+- **QEMU** appears only when `virsh` is on your PATH (install `libvirt-client` / `libvirt-clients`, then restart the app). On Windows, it appears once the [Linux tools](Settings#linux-tools-wsl) are set up and up to date.
 - **GL.iNet** appears only when `python-glinet` is installed in the app's Python environment (`pip install python-glinet`). On a packaged install you'll need to redo this after each update ([Installation](Installation#optional-tools)).
 
 ### "RDP unavailable"
 The embedded RDP client couldn't load FreeRDP's native libraries.
 - **Linux:** install your distro's FreeRDP 3 package (the error text asks *"Is the freerdp/libfreerdp3 package installed?"*).
 - **Windows:** **Settings → Remote Desktop → FreeRDP (Windows) → Fetch FreeRDP DLLs**, or build them yourself and set `IT_TOOLBOX_FREERDP_DIR`. See [Settings](Settings#freerdp-windows). The error lists every DLL name it tried.
+- **"Fetch script not found at C:\Program Files\IT Toolbox\Lib\scripts\…":** a bug in installed Windows builds up to v0.3.8 (the script wasn't shipped with the app). Fixed in the v0.3.9 betas; update.
 
 ### RDP looks wrong or types the wrong characters
 - **Wrong symbols** (Shift+punctuation such as `"` or `:` typing the wrong character or nothing): change [Settings → RDP Keyboard Layout](Settings#rdp-keyboard-layout) to a layout the VM actually has.
@@ -44,6 +45,13 @@ Power actions, **Set Password…** and **Upload Public Key…** show Google's er
 - **"No SPICE port available":** the VM was created with VNC graphics. Right-click → **Configure…** → **Display** and switch it to SPICE, then restart the VM.
 - **SFTP can't find the guest:** right-click the VM → **Set IP Address…** ([details](QEMU-and-SPICE#guest-ip-discovery-for-sftp)).
 
+### QEMU / SPICE on Windows (Linux tools)
+- **Something in *Check Tools* fails:** click **Remove Linux Tools**, then **Set Up Linux Tools** again. The distro holds nothing that isn't regenerated, so this is a safe reset.
+- **`qemu+ssh://` authentication fails, but works from Windows:** the distro has its own `~/.ssh`. Click **Copy SSH Keys into WSL**. Keys that only live in the Windows ssh-agent aren't copied, so the key needs to exist as a file in `%USERPROFILE%\.ssh`.
+- **The SPICE tab says the helper didn't start or couldn't connect:** the console runs in a helper inside the distro on `127.0.0.1` and relies on WSL2's localhost forwarding (on by default; mirrored networking also works). Check `%USERPROFILE%\.wslconfig` hasn't turned `localhostForwarding` off.
+- **The first QEMU action after a reboot is slow:** the distro is starting (a few seconds).
+- **Poke at it by hand:** `wsl -d it-toolbox` opens a shell in it, where `virsh -c qemu+ssh://user@host/system list --all` should match what the QEMU tree shows.
+
 ### SFTP and host keys
 - **"Host key not yet trusted":** expected on first connect; verify the SHA256 fingerprint and accept.
 - **"Host key doesn't match":** the server's key changed. If that's expected (reinstall, new server on the same address), remove its old line from `~/.ssh/known_hosts` and reconnect. The app deliberately gives no one-click override.
@@ -51,8 +59,12 @@ Power actions, **Set Password…** and **Upload Public Key…** show Google's er
 ## Other modules
 
 - **Cloud Storage shows no remotes / "rclone not found":** install rclone or set its location ([Cloud Storage](Cloud-Storage#requirement)).
+- **"Can't mount remote: Mounting needs FUSE / macFUSE or FUSE-T / WinFsp":** install the FUSE layer named in the message ([Cloud Storage](Cloud-Storage#mount-a-remote-locally)), then try again.
+- **Unmount takes a while, or the remote says *finishing uploads…*:** files you saved are still uploading; unmounting waits for them so nothing is lost.
+- **"Couldn't update gcloud" or a package-manager command instead of an update:** gcloud installed by dnf/apt/snap/Homebrew can't update itself; run the command Settings shows. On Windows, an all-users install may need the app run as administrator.
 - **Identity Management shows *Unauthorized* or a 401:** the JumpCloud API key is wrong or API access isn't enabled for your account. Use **Test Connection** in the key dialog.
-- **Identity Management columns are blank:** field names are best-effort and unverified against a live org ([Identity Management](Identity-Management#verification-status)).
+- **Identity Management fields are blank:** some JumpCloud field names are still unverified against a live org ([Identity Management](Identity-Management#verification-status)).
+- **Identity Management has no GCP projects:** sign in at **Settings → Integrations → gcloud**. An error on one project usually means your account can't read that project's IAM policy.
 - **A shell doesn't show in Shell Launcher:** use **Refresh**. On Windows, discovery hasn't been confirmed on real machines ([Shell Launcher](Shell-Launcher#verification-status)).
 
 ## Installing and updating
@@ -74,6 +86,8 @@ These are problems that were found and fixed during the 0.3 series. Current rele
 - **The app closed for an update and never came back:** fixed in beta.8, but only if the app that *starts* the update is beta.8 or newer. Updating **from** beta.6 or beta.7 still runs their old code, so install the newer version manually once.
 - **A brief moment with no window during an update:** normal. The app has to quit so the installer can replace its files; a small installer progress window appears, then the new version starts.
 - **A just-published beta isn't offered:** GitHub's release list isn't always newest-first right after a publish. Fixed in beta.10 by comparing versions rather than trusting list order.
+- **The app doesn't launch at all when FreeRDP's DLLs are missing:** fixed in v0.3.9-beta.1 (the app now starts and just reports RDP as unavailable).
+- **A console window flashes when using Cloud Storage (or gcloud, QEMU, Shell Launcher discovery):** fixed in the v0.3.9 betas; background command-line calls no longer open a window.
 
 ## Collecting debug logs
 

@@ -1,6 +1,6 @@
 # Cloud Storage
 
-Cloud Storage is a graphical front end for [**rclone**](https://rclone.org). You configure *remotes* (rclone's word for a storage location) and browse them, without a GCP account. Remote setup works for any of rclone's backends (S3, SFTP, WebDAV, Google Drive, Dropbox, OneDrive, local disk, and dozens more).
+Cloud Storage is a graphical front end for [**rclone**](https://rclone.org). You configure *remotes* (rclone's word for a storage location), browse them, and mount them as local folders, without a GCP account. Remote setup works for any of rclone's backends (S3, SFTP, WebDAV, Google Drive, Dropbox, OneDrive, local disk, and dozens more).
 
 ## Requirement
 
@@ -27,6 +27,7 @@ New remotes appear under **Remotes**. Right-click a remote → **Remove** to del
 | Breadcrumb buttons | Jump to any parent folder. The first button (the remote's name) goes to the root. |
 | **Up** | Go up one folder. |
 | **Refresh** | Reload the current folder. |
+| **Search this folder** | Filter the current folder's listing by name as you type (case-insensitive, any part of the name). **Ctrl+F** jumps to it. It stays applied when you Refresh and clears when you open another folder. It only searches the folder you're in, not subfolders. |
 | Double-click a folder | Open it. |
 | Double-click a file | Download it (you choose where to save it). |
 | **Upload ▾** | **Upload Files…** or **Upload Folder…** into the current folder. |
@@ -34,10 +35,25 @@ New remotes appear under **Remotes**. Right-click a remote → **Remove** to del
 
 Operations run in the background, so the tab stays responsive during long transfers.
 
+## Mount a remote locally
+
+Right-click a remote → **Mount Locally** to use it like a normal folder in your file manager and other apps.
+
+- **Linux and macOS:** it mounts at `~/CloudMounts/<remote name>`.
+- **Windows:** it mounts on the first free drive letter, counting down from **Z:**.
+
+While it's mounted the remote shows as **`name (mounted)`** (hover for the path), and its menu offers **Open Mounted Folder** and **Unmount**.
+
+Things to know:
+
+- **It needs a FUSE layer**, which your OS may not have: `fuse3` on Linux, **macFUSE** or **FUSE-T** on macOS, **[WinFsp](https://winfsp.dev/rel/)** on Windows. If it's missing, the app tells you which one to install instead of trying.
+- **Saving a file uploads it in the background, after you close it.** Unmounting waits for those uploads to finish first, and the remote shows *finishing uploads…* meanwhile, so don't worry if Unmount takes a few seconds after a big save.
+- **Mounts last only as long as the app.** Quitting IT Toolbox unmounts everything (waiting up to 60 seconds for pending uploads). Removing a mounted remote unmounts it first.
+
 ## Cloud Storage vs. the GCS bucket browser
 
 Connection Manager's bucket browser (under a GCP project) is **read-only**. For upload and delete on Google Cloud Storage, add a Google Cloud Storage remote here. rclone can also reach buckets in other clouds.
 
 ## Verification status
 
-The maintainers verified this end to end against a **local-filesystem rclone remote** on Linux, including creating a remote through the real form, listing, navigating, and downloading. Not yet confirmed on real infrastructure: connecting to an actual network backend (S3, SFTP server, and so on), completing a full OAuth sign-in (the multi-step protocol was confirmed to progress, not carried through a real browser authorisation), and running on Windows (expected to work, since the module only calls the cross-platform `rclone` binary). See [Known Limitations](Known-Limitations).
+The maintainers verified this end to end against a **local-filesystem rclone remote** on Linux, including creating a remote through the real form, listing, navigating, and downloading. **Mounting** was live-tested on Fedora (mount, read, a throttled write, and an unmount that waited for the upload to complete); it hasn't been run on real macOS or Windows yet. Not yet confirmed on real infrastructure: connecting to an actual network backend (S3, SFTP server, and so on), completing a full OAuth sign-in (the multi-step protocol was confirmed to progress, not carried through a real browser authorisation), and running on Windows (expected to work, since the module only calls the cross-platform `rclone` binary). See [Known Limitations](Known-Limitations).

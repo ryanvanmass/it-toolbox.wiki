@@ -10,24 +10,28 @@ An honest account of what has been checked against real systems and what hasn't.
 | **IAP tunnels (RDP/SSH/SFTP to GCP)** | Implemented against the Cloud SDK's own tunnel protocol and used for real sessions | Needs correct IAM and firewall on the GCP side (see [Connection Manager](Connection-Manager#how-gcp-connections-work)) |
 | **Windows installer and in-app updater** | Confirmed on a real Windows machine through the 0.3 beta series, including the update loop | Linux has no in-app installer; you install packages yourself |
 | **Linux `.deb` / `.rpm`** | Built in CI for one Python version each | Only that distro release; amd64 only |
-| **QEMU / SPICE** | Against a real local libvirt/QEMU host on Linux | Linux only. Guest-IP discovery parsing was checked with mocked `virsh` output, not a live guest |
+| **QEMU / SPICE** | Against a real local libvirt/QEMU host on Linux | Guest-IP discovery parsing was checked with mocked `virsh` output, not a live guest. No macOS support |
+| **QEMU / SPICE on Windows (WSL)** | On Linux with a container standing in for WSL: the built distro, a real VM's SPICE console through the helper, keyboard input | **Not yet run on a real Windows machine**: WSL install, distro setup, Check Tools, a real `qemu+ssh://` host and uninstall are all untested there |
 | **VM deploy / configure** | Against a real disposable libvirt host with nested KVM | No cloud-init, no local-media upload, no multi-NIC editing, no snapshots. Removing a disk or NIC from a *running* VM may not take effect until the guest releases it |
 | **SFTP / FTP client** | Largely against mocked servers | No drag-and-drop. Folder operations (New Folder, Rename, Delete, Change Permissions) can conflict with a running transfer. FTP has no permissions editing. No host-key checking over GCP tunnels |
 | **GL.iNet dashboard** | One real router (GL-MT3000) | Other models/firmware may differ. VPN is read-only. Needs the separately installed, GPLv3 `python-glinet` |
 | **Shell Launcher** | Linux | Windows discovery (WSL list, Git Bash, spawning shells) written from documented behaviour but **unconfirmed on real Windows** |
-| **Cloud Storage** | Against a local-filesystem rclone remote on Linux | **No real network backend tried**, no full OAuth flow completed, **Windows untested** (expected to work) |
-| **Identity Management (JumpCloud)** | Unit tests with mocked responses; key encryption round-trip with throwaway keys | **Never run against a real JumpCloud org.** Field names, pagination parameters and v1-vs-v2 endpoint choice are unconfirmed; a wrong field name yields blank values silently. Read-only by design |
+| **Cloud Storage** | Against a local-filesystem rclone remote on Linux; **Mount Locally** live-tested on Fedora (rclone 1.75.1) | **No real network backend tried**, no full OAuth flow completed, **Windows untested** (expected to work). Mounting untested on real macOS and Windows. Folder search doesn't look into subfolders |
+| **Identity Management (JumpCloud)** | Serial search, recovery key, bound users and permission level against a real org; the rest with mocked responses | Other field names are unconfirmed; a wrong field name yields blank values silently. Read-only by design |
+| **Identity Management (GCP)** | Unit tests with mocked Google responses | Not recorded against a real project. Read-only |
+| **Update gcloud** | Unit tests against gcloud's real error wording | Not run against a real gcloud install; the Windows self-update path is unverified |
+| **Config backup / restore** | Unit tests; beta builds v0.3.9-beta.1 and beta.2 | Secrets only work after a restore on a machine with the same SSH key |
 | **macOS** | n/a | No packaged build and no recorded testing; run from source at your own risk |
 
 ## Deliberately out of scope
 
 - Password reset, account unlock and MFA settings for JumpCloud (no confirmed public API), and Remote Assist.
 - RDP clipboard from remote to local, and file/non-text clipboard formats.
-- Embedded SPICE on Windows or macOS.
+- Embedded SPICE on macOS.
 - Automated OS installs for QEMU VMs.
 - Editing VPN tunnels on GL.iNet routers.
 - Upload and delete in the GCS bucket browser (use [Cloud Storage](Cloud-Storage) instead).
 
 ## Documentation caveat
 
-Some of the repository's own `docs/` notes and its README are behind the code. Examples found while writing this wiki: the README still mentions a JumpCloud Remote Assist link that was removed, and an external `mstsc`/`xfreerdp` RDP fallback that the current app doesn't use; the Cloud Storage note lists upload and delete as out of scope though the browser has both; the QEMU provisioning note lists boot-order editing as deferred though the Configure dialog has it. **This wiki follows the code.** If you find a page here that's wrong, the code is the tiebreaker, and a correction is welcome.
+Some of the repository's own `docs/` notes and its README are behind the code. Examples found while writing this wiki (some may since have been fixed): the README still mentions a JumpCloud Remote Assist link that was removed, and an external `mstsc`/`xfreerdp` RDP fallback that the current app doesn't use; the Cloud Storage note lists upload and delete as out of scope though the browser has both; the QEMU provisioning note lists boot-order editing as deferred though the Configure dialog has it. **This wiki follows the code.** If you find a page here that's wrong, the code is the tiebreaker, and a correction is welcome.

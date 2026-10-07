@@ -13,7 +13,8 @@ src/it_toolbox/
   widgets/        Qt widgets built on core/: terminal, RDP, SPICE, file browsers,
                   GL.iNet dashboard
   modules/        one package per top-level feature (see below)
-  resources/      icons
+  resources/      icons, and scripts shipped with the app (scripts/*.ps1)
+  wsl_helper/     Qt-free helper that runs inside the Windows WSL distro (see below)
 tests/            mirrors the above: tests/core, tests/widgets, tests/modules/<name>
 ```
 
@@ -71,9 +72,25 @@ RDP details worth knowing: frames are BGRX32 so they map byte-for-byte onto `QIm
 
 `modules/connection_manager/ui/main_view.py` is the largest file. The tree's roots (GCP, QEMU, Manual, GL.iNet) are independent: clearing and rebuilding one family mustn't disturb the others (`_apply_project_selection` and `_set_signed_out` rebuild the non-GCP roots for this reason). Family-specific clients sit beside it: `gcp_client.py`, `qemu_client.py`, `qemu_provisioning.py`, `glinet_client.py`. Three tunnel helpers cover different needs: `core/iap_tunnel.py` (GCP VMs, over IAP), `core/ssh_tunnel.py` (a generic `ssh -N -L` forward, used to reach a Manual connection through an SSH gateway), and `core/qemu_tunnel.py` (the SPICE port of a remote libvirt host, built on `ssh_tunnel`). An SSH *session* is the embedded terminal running the `ssh` client. SFTP/FTP go through `core/ftp_client.py` (paramiko).
 
+## Linux-only tools and the WSL bridge
+
+`virsh`, `virt-install` and the SPICE client only exist on Linux, so the app reaches them through a small abstraction that also works on Windows:
+
+- `core/linux_tools.py` is a **registry** of Linux tools (id, probe command, Debian packages, native install hint). It drives the Windows distro build, availability checks and Settings.
+- `core/linux_backend.py` runs those tools **natively** on Linux, or through `wsl.exe -d it-toolbox --exec …` on Windows (`WslBackend`). `qemu_client` and `qemu_provisioning` call `get_backend().run(...)` instead of `subprocess.run`.
+- `core/wsl_distro.py` manages the distro: status (read from the registry and a version marker, without spawning `wsl.exe`), download with SHA-256 check, import/update/remove, and SSH key sync.
+- `it_toolbox.wsl_helper` is a PySide6-free process inside the distro, reached over a token-authenticated loopback socket. Its `spice` service runs the same Qt-free `SpiceSessionRunner` the Linux build uses in-process, and `RemoteSpiceWorker` gives `SpiceWidget` the same signals as the local worker, so the widget doesn't change.
+- The rootfs is built by `packaging/wsl/` and `package-wsl.yml` ([Releasing](Releasing#wsl-rootfs-releases-windows-linux-tools)).
+
+To add a Linux tool: add a `LinuxTool` entry, bump `ROOTFS_VERSION` and publish a new rootfs, run it via `linux_backend.get_backend().run([...])`, and gate the feature on `linux_backend.is_tool_available("<id>")`. Only if it needs a live stream, add a service under `wsl_helper/` and register it in `wsl_helper/__main__.py`. The repository's `docs/wsl-interconnect-plan.md` has the full design.
+
+## Subprocesses on Windows
+
+A console program started from a GUI app on Windows gets its own visible console window unless told otherwise. Pass `**no_window_kwargs()` from `core/subprocess_utils.py` to every captured-output `subprocess.run` / `Popen` (it adds `CREATE_NO_WINDOW` on Windows and nothing elsewhere), or users see a terminal flash on each call.
+
 ## Persistence and secrets
 
-`core/settings.py` owns everything the app saves: JSON/plain files in a per-user data dir ([Security and Data](Security-and-Data#where-your-data-lives)) and the age/SSH-key encryption helpers for secrets. GCP credentials are never stored by the app; `core/auth/gcp_auth.py` shells out to `gcloud` and mints a fresh access token per call.
+`core/settings.py` owns everything the app saves (and `core/config_backup.py` zips it up for Settings' Backup & Restore, picking files by suffix so a new setting file is included automatically): JSON/plain files in a per-user data dir ([Security and Data](Security-and-Data#where-your-data-lives)) and the age/SSH-key encryption helpers for secrets. GCP credentials are never stored by the app; `core/auth/gcp_auth.py` shells out to `gcloud` and mints a fresh access token per call.
 
 ## Adding a module
 
