@@ -2,7 +2,7 @@
 
 IT Toolbox is a cross-platform desktop app for IT staff. It puts the tools for reaching and managing infrastructure in one window: Google Cloud VMs over Identity-Aware Proxy (no public IP or VPN), local QEMU/libvirt VMs, hand-registered servers, cloud storage, and your identity provider.
 
-> **Version note.** These pages were last brought up to date against **v0.3.9-beta.8** (October 2026; the latest stable release is v0.3.8). The app moves quickly, so when a page and the app disagree, trust the app and please fix the page. Where the maintainers' own notes say a feature is unverified, the page says so.
+> **Version note.** These pages were last brought up to date against **v0.3.11-beta.3** (October 2026; the latest stable release is v0.3.10). The app moves quickly, so when a page and the app disagree, trust the app and please fix the page. Where the maintainers' own notes say a feature is unverified, the page says so.
 
 ## Start here
 
@@ -17,7 +17,7 @@ IT Toolbox is a cross-platform desktop app for IT staff. It puts the tools for r
 
 ## What's in the app
 
-Each item in the left sidebar is a **module**. Sessions from any module (terminals, RDP, SPICE, file browsers) open as tabs in one shared pane below the module's header, so you can switch between them without leaving your place.
+Each item in the left sidebar is a **module**. Sessions from any module (terminals, RDP, SPICE, file browsers) open as tabs in one shared pane below the module's header, so you can switch between them without leaving your place. You can hide modules you don't use in [Settings → Modules](Settings#modules).
 
 | Module | What it does | Needs |
 |---|---|---|
@@ -27,8 +27,9 @@ Each item in the left sidebar is a **module**. Sessions from any module (termina
 | [GL.iNet Dashboard](GL.iNet-Dashboard) | Status, clients, WiFi, VPN and reboot for GL.iNet routers | `python-glinet` (optional, not bundled) |
 | [Shell Launcher](Shell-Launcher) | Launch any shell installed on this machine in an embedded terminal | nothing |
 | [Cloud Storage](Cloud-Storage) | Configure, browse, search and locally mount any [rclone](https://rclone.org) remote (S3, SFTP, WebDAV, Drive, …) | `rclone` CLI (plus a FUSE layer for mounting) |
+| [General Tools](General-Tools) | Standalone utilities. Currently the **Mbox Browser**: open, search and export from `.mbox` mail archives | nothing |
 | [Identity Management](Identity-Management) | Browse JumpCloud devices and users, and see who has access to your GCP projects | JumpCloud API key; gcloud sign-in for GCP |
-| [Settings](Settings) | Updates, integrations, config backup and restore, RDP, terminal and double-click preferences | nothing |
+| [Settings](Settings) | Updates, which modules to show, integrations, config backup and restore, RDP and terminal preferences, and your library of session automations | nothing |
 
 ## Platform support at a glance
 

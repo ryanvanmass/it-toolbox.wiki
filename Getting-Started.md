@@ -4,10 +4,10 @@ A ten-minute tour: find your way around, sign in to Google Cloud, and open your 
 
 ## The window
 
-- **Left sidebar, top:** the list of modules (Connection Manager, Shell Launcher, Cloud Storage, Identity Management, Settings).
+- **Left sidebar, top:** the list of modules (Connection Manager, Shell Launcher, Cloud Storage, General Tools, Identity Management, Settings). Any of them except Settings can be hidden in [Settings → Modules](Settings#modules).
 - **Left sidebar, below:** the selected module's own navigation, nested under it. For Connection Manager that's the connection tree; for Settings it's the category list.
 - **Main area, top:** the module's header or working area.
-- **Main area, bottom:** one **shared tab pane**. Terminals, RDP and SPICE sessions and file browsers from *any* module open here as tabs, and stay open while you switch modules. Close a tab with its ✕. Closing an RDP/SSH/SPICE tab ends that session.
+- **Main area, bottom:** one **shared tab pane**. Terminals, RDP and SPICE sessions and file browsers from *any* module open here as tabs, and stay open while you switch modules. Close a tab with its ✕. Closing an RDP/SSH/SPICE tab ends that session. Right-click an RDP or terminal tab for **Run Automation**, which types a saved script into it (see [Settings → Automations](Settings#automations)).
 
 **Right-click a module's name** in the sidebar for module-wide actions (for example Connection Manager offers *Set Default Username…* and *View Active Sessions…*).
 

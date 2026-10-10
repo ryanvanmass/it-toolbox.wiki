@@ -24,6 +24,9 @@ Installing, updating or uninstalling **never touches** this folder. Files includ
 | `instance_ssh_username_overrides.json` | The username you granted access under, per GCP VM |
 | `glinet_hosts.json` | GL.iNet routers (passwords **encrypted**) |
 | `jumpcloud_api_key.age` | Your JumpCloud API key, **encrypted** |
+| `automations.json` | Your saved [automations](Settings#automations): name, shell and script text, **not encrypted**. Don't put passwords in them |
+| `disabled_modules.json` | Which modules you hid in [Settings → Modules](Settings#modules) |
+| `recent_mbox_files.json` | Paths of recently opened `.mbox` files ([General Tools](General-Tools)) |
 | `pre-restore-backups/` | The safety zip of your previous config, written each time you **Restore Config…** |
 | `wsl/` | (Windows) The app's WSL distro disk and its version marker |
 | a few small single-value files | Default username, RDP resolution and keyboard layout, double-click action, terminal font size, rclone location, SSH-key choices, the pre-release update toggle |

@@ -24,7 +24,9 @@ tests/            mirrors the above: tests/core, tests/widgets, tests/modules/<n
 
 Each sidebar entry is a **module**: a `ToolModule` subclass (`modules/__init__.py`) in `modules/<name>/module.py`, with its view in `ui/main_view.py`. `modules/registry.py` lists them in sidebar order:
 
-1. Connection Manager 2. Shell Launcher 3. Cloud Storage 4. Identity Management 5. Settings
+1. Connection Manager 2. Shell Launcher 3. Cloud Storage 4. General Tools 5. Identity Management 6. Settings
+
+Every module except Settings is also in `OPTIONAL_MODULES`. That list builds the checkboxes in Settings → Modules, and `load_modules` skips any module whose id is in `disabled_modules.json`, so a hidden module is never constructed. **General Tools** is a container module: its view owns a sidebar tree and routes clicks, menus and tab closes to each tool (for now just `ui/mbox_tool.py`). To add a utility, add a tool class there rather than a new module.
 
 `ToolModule` defines:
 

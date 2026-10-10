@@ -28,6 +28,7 @@ Connections to Compute Engine VMs are tunneled through **Identity-Aware Proxy (I
 - Only the projects you selected are shown. Change them from the **GCP** root's right-click menu → **Select Projects…**.
 - Each project's VMs and buckets load in the background. A project with no buckets simply hides its *Buckets* node.
 - Data refreshes automatically every 30 minutes. Right-click a project → **Refresh** when you need it sooner.
+- Right-click a project → **Open in GCP Console** opens that project's dashboard in the Google Cloud Console, in your default browser.
 - The GCP root's menu also has **Sign out**. (Signing in is done in [Settings](Settings#gcloud).)
 
 ## Connecting to a VM
@@ -101,6 +102,8 @@ Double-click a bucket to open a browser tab. It is **read-only**: browse folders
 - Right-click **Connection Manager** in the sidebar → **View Active Sessions…** lists everything that's open and lets you **Disconnect** any of them.
 - Quitting the app closes every session it started.
 - Terminal text size is a [Settings](Settings#terminal-font-size) option and applies to new tabs.
+- Right-click an RDP tab → **Refresh Resolution** re-sends the window size to the remote desktop.
+- Right-click an RDP or SSH tab → **Run Automation** types one of your saved scripts into that session. See [Settings → Automations](Settings#automations).
 
 ## When something's missing
 

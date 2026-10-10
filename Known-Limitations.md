@@ -20,6 +20,8 @@ An honest account of what has been checked against real systems and what hasn't.
 | **Identity Management (JumpCloud)** | Serial search, recovery key, bound users and permission level against a real org; the rest with mocked responses | Other field names are unconfirmed; a wrong field name yields blank values silently. Read-only by design |
 | **Identity Management (GCP)** | Unit tests with mocked Google responses | Not recorded against a real project. Read-only |
 | **Update gcloud** | Unit tests against gcloud's real error wording | Not run against a real gcloud install; the Windows self-update path is unverified |
+| **Session automations** | Unit tests, including a script run through a real local shell | **Not yet run against a live RDP or SSH host.** RDP typing assumes a US layout, and a remote Caps Lock flips case. A long script on a slow desktop may drop keys. Nothing is read back from the session |
+| **Mbox Browser** | Unit tests and an offscreen render | Not tried against a very large real-world archive |
 | **Config backup / restore** | Unit tests; beta builds v0.3.9-beta.1 and beta.2 | Secrets only work after a restore on a machine with the same SSH key |
 | **macOS** | The `.dmg` builds in CI and must pass a signature check and a headless launch. The maintainer tested v0.3.11-beta.3 on a real Apple Silicon Mac and everything worked | Apple Silicon only. Ad-hoc signed, not notarized, so the first launch needs right-click → Open. Embedded RDP needs Homebrew FreeRDP. No QEMU/SPICE. Cloud Storage mounting is untested there |
 

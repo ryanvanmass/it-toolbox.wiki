@@ -1,6 +1,6 @@
 # Settings
 
-Settings is one page with four categories, listed under **Settings** in the sidebar: **General**, **Integrations**, **Remote Desktop** and **Terminal**. Preference dropdowns save **as soon as you change them**; there is no Save button. Sign-in, key, location, update and backup settings act when you click their buttons.
+Settings is one page with five categories, listed under **Settings** in the sidebar: **General**, **Integrations**, **Remote Desktop**, **Terminal** and **Automations**. Preference dropdowns save **as soon as you change them**; there is no Save button. Sign-in, key, location, update and backup settings act when you click their buttons.
 
 ## General
 
@@ -14,6 +14,12 @@ Shows the installed version and lets you check for a newer one against the proje
   - **Windows:** the installer runs. Expect a UAC prompt and a small progress window.
   - **macOS:** the downloaded `.dmg` replaces the app in place. The button only appears when you're running the installed `.app`, not a source checkout.
 - **Linux:** use **View Release** and install the new package yourself.
+
+### Modules
+
+A checkbox for each optional module: **Connection Manager**, **Shell Launcher**, **Cloud Storage**, **General Tools** and **Identity Management**. Untick one to hide it from the sidebar. Settings itself can't be hidden, so you can always turn a module back on.
+
+Changes apply **after you restart IT Toolbox**; the section says *Restart IT Toolbox to apply* once you've changed something. A hidden module isn't loaded at all, so it also skips its startup work (for example the gcloud or rclone checks). The choice is saved in `disabled_modules.json` and included in [config backups](#backup--restore).
 
 ### Double-Click Action
 
@@ -105,3 +111,29 @@ On a Mac this section only reports status; there's nothing to fetch. It says *Fr
 ### Terminal Font Size
 
 **Default**, or a fixed size of 10, 12, 14, 16, 18 or 20. Applies to **new** terminal tabs (Shell Launcher and SSH sessions); tabs already open keep the size they started with.
+
+## Automations
+
+A library of saved scripts you can type into an open **RDP** or **SSH** session. This is handy for commands you run on many servers.
+
+**Managing the library:** click **Manage Automations…** and use **Add…**, **Edit…** and **Remove**. Each automation has:
+
+- a **Name**
+- a **Shell**: *Any*, *Bash*, *PowerShell* or *cmd*. This is a label that sorts the menu; the app doesn't check it against the session.
+- a **Script**, typed exactly as written, one line at a time, with Enter after each line
+
+The section shows how many automations are saved.
+
+**Running one:** right-click the session's **tab** → **Run Automation** → pick a script, then confirm.
+
+- Scripts that fit the tab come first: *PowerShell* and *cmd* for RDP tabs, *Bash* for SSH and terminal tabs, and *Any* for both. The rest are listed below a separator, because an SSH host can run PowerShell and an RDP host can be Linux.
+- It works the same for GCP, QEMU and manual connections.
+
+**What to expect:**
+
+- The script is **typed as keystrokes into whatever has focus** in that session. Open the right shell or window first.
+- Nothing is read back, so the app can't tell whether a command succeeded. There is no undo once it's typed.
+- On RDP, keys are sent for a **US keyboard layout**. A remote **Caps Lock** flips letter case.
+- A long script is typed as fast as the session accepts keys, so a slow remote desktop might drop some input.
+
+Automations are saved in `automations.json` and included in [config backups](#backup--restore). They have been tested against a real local shell, but **not yet against a live RDP or SSH host**. See [Known Limitations](Known-Limitations).

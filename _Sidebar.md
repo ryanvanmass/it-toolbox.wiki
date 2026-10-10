@@ -9,6 +9,7 @@
 - [GL.iNet Dashboard](GL.iNet-Dashboard)
 - [Shell Launcher](Shell-Launcher)
 - [Cloud Storage](Cloud-Storage)
+- [General Tools](General-Tools)
 - [Identity Management](Identity-Management)
 - [Settings](Settings)
 
