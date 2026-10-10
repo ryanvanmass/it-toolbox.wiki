@@ -16,6 +16,7 @@ Start with **Settings → Integrations**. It reports whether each external tool 
 ### "RDP unavailable"
 The embedded RDP client couldn't load FreeRDP's native libraries.
 - **Linux:** install your distro's FreeRDP 3 package (the error text asks *"Is the freerdp/libfreerdp3 package installed?"*).
+- **macOS:** `brew install freerdp`, then quit and reopen IT Toolbox. See [Settings](Settings#freerdp-macos).
 - **Windows:** **Settings → Remote Desktop → FreeRDP (Windows) → Fetch FreeRDP DLLs**, or build them yourself and set `IT_TOOLBOX_FREERDP_DIR`. See [Settings](Settings#freerdp-windows). The error lists every DLL name it tried.
 - **"Fetch script not found at C:\Program Files\IT Toolbox\Lib\scripts\…":** a bug in installed Windows builds up to v0.3.8 (the script wasn't shipped with the app). Fixed in the v0.3.9 betas; update.
 
@@ -71,6 +72,11 @@ Power actions, **Set Password…** and **Upload Public Key…** show Google's er
 
 ### Linux
 - **Won't install / fails at launch with `ModuleNotFoundError: No module named 'it_toolbox'`:** the package is built against one specific system Python (`.deb`: Ubuntu 24.04's 3.12; `.rpm`: Fedora 44's 3.14). On any other Python, run from source instead ([Installation](Installation#from-source-any-platform)).
+
+### macOS
+- **"IT Toolbox can't be opened", "Apple could not verify…" or "…is damaged":** this is macOS's first-launch block on an app that isn't notarized. Right-click the app → **Open**, or use **System Settings → Privacy & Security → Open Anyway**, or run `xattr -dr com.apple.quarantine "/Applications/IT Toolbox.app"`. See [Installation](Installation#macos-dmg).
+- **"You can't open the application… not supported on this Mac":** the `.dmg` is Apple Silicon only. On an Intel Mac, run from source ([Installation](Installation#from-source-any-platform)).
+- **gcloud, rclone or FreeRDP is installed but the app says it's missing:** the app reads your login shell's `PATH` at launch. Make sure the tool is on the `PATH` in a new Terminal window, then quit and reopen IT Toolbox. Alternatively, set rclone's location in [Settings](Settings#rclone).
 
 ### Windows
 These are problems that were found and fixed during the 0.3 series. Current releases shouldn't show them, but if you're on an old build, or see something similar:

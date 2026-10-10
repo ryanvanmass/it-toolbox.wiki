@@ -16,7 +16,7 @@ For maintainers. A "release" is a version bump plus a GitHub Release that carrie
    git push origin vX.Y.Z
    ```
 
-Pushing the tag triggers `.github/workflows/release.yml`, which builds the Linux `.deb`/`.rpm` (`package-linux.yml`) and the Windows installer (`package-windows.yml`), then publishes a GitHub Release with auto-generated notes (commits since the previous tag) and the packages attached.
+Pushing the tag triggers `.github/workflows/release.yml`, which builds the Linux `.deb`/`.rpm` (`package-linux.yml`), the Windows installer (`package-windows.yml`) and the macOS `.dmg` (`package-macos.yml`), then publishes a GitHub Release with auto-generated notes (commits since the previous tag) and the packages attached.
 
 ## Pre-releases
 
@@ -51,6 +51,22 @@ gh workflow run package-windows.yml --ref <branch-name>
 ```
 
 Then download the `windows-installer` artifact from that run to test a packaging change before it touches a real release.
+
+## macOS packages
+
+`packaging/macos/build.sh` builds an Apple Silicon (arm64) `IT Toolbox.app` inside a drag-to-Applications `.dmg`, on the same idea as the Windows installer. It bundles a pinned, checksummed [python-build-standalone](https://github.com/astral-sh/python-build-standalone) CPython with the app and its dependencies `pip install`ed in, under `Contents/Resources/python/`. A plain venv won't do here because it only symlinks a system Python. The launcher (`packaging/macos/launcher.sh`) borrows the login shell's `PATH` so Homebrew tools are visible to a Finder launch. Bump the Python version deliberately (`PY_VERSION`, `PBS_RELEASE`, `PBS_SHA256` at the top of the script), in step with `build.ps1`.
+
+- **Only the Qt the app uses is kept.** PySide6-Addons, unused bindings, QML/Quick and the Qt dev tools are removed. So is any Qt framework nothing links to (checked with `otool -L`). Binaries are thinned to arm64. This keeps the `.dmg` around 95 MB rather than ~590 MB. If the app starts importing a new Qt module, add it to `KEEP_BINDINGS` in `build.sh`.
+- **Ad-hoc signed** (`codesign --sign -`), because Apple Silicon won't run unsigned code. It has no Developer ID or notarization, so users must approve the first launch (see [Installation](Installation#macos-dmg)). Updates installed in-app aren't affected.
+- **FreeRDP isn't bundled**; users `brew install freerdp`.
+
+`package-macos.yml` runs the script on a `macos-14` runner, then `packaging/macos/smoke_test.sh`. The smoke test verifies the signature, imports every native-extension dependency through the bundled interpreter, checks the SVG plugin survived, and launches the app headless, requiring it to still be running after 10 seconds. It also runs on PRs touching `packaging/macos/`, and manually:
+
+```bash
+gh workflow run package-macos.yml --ref <branch-name>
+```
+
+Then download the `macos-dmg` artifact from that run.
 
 ## Linux packages
 

@@ -28,6 +28,30 @@ The installer bundles Python and every dependency. Your settings live outside th
 
 **Embedded RDP on Windows** also needs the FreeRDP 3 DLLs. In the app, open **Settings → Remote Desktop → FreeRDP (Windows)** and click **Fetch FreeRDP DLLs**. See [Settings](Settings#freerdp-windows) for what that does and how to build the DLLs yourself instead.
 
+## macOS (.dmg)
+
+Apple Silicon (M-series) Macs only. There is no Intel build.
+
+1. Download `IT-Toolbox-X.Y.Z-arm64.dmg` from the [latest release](https://github.com/ryanvanmass/it-toolbox/releases/latest).
+2. Open it and drag **IT Toolbox** onto **Applications**.
+3. **First launch:** the app is ad-hoc signed, not signed with an Apple Developer ID or notarized, so macOS blocks a browser-downloaded copy the first time. **Right-click** IT Toolbox in Applications, choose **Open**, then **Open** again. On macOS 15 and later, if there's no Open button, go to **System Settings → Privacy & Security** and click **Open Anyway**. Alternatively, clear the download's quarantine flag in Terminal:
+   ```bash
+   xattr -dr com.apple.quarantine "/Applications/IT Toolbox.app"
+   ```
+   You only need to do this once. Updates installed from inside the app aren't blocked.
+
+The app bundles its own Python and every dependency. When opened from Finder or the Dock, it picks up your login shell's `PATH`, so tools installed with Homebrew (`gcloud`, `rclone`, FreeRDP) are found.
+
+**Embedded RDP on macOS** needs FreeRDP 3 from [Homebrew](https://brew.sh):
+
+```bash
+brew install freerdp
+```
+
+Then relaunch IT Toolbox. **Settings → Remote Desktop → FreeRDP (macOS)** shows whether it was found. Without it, everything else works and RDP shows as unavailable.
+
+SSH sessions open in the app's embedded terminal, just as they do on the other platforms. QEMU/libvirt and the SPICE console aren't available on macOS.
+
 ## From source (any platform)
 
 Requires **Python 3.11 or newer**.
@@ -41,7 +65,7 @@ pip install -e ".[dev]"
 python -m it_toolbox
 ```
 
-Use `pip install -e .` if you don't need the test tools. macOS has no packaged installer, so this is the way to run it there. The project's notes don't record any testing on macOS.
+Use `pip install -e .` if you don't need the test tools. This is also the way to run it on an Intel Mac.
 
 If you want the embedded SPICE console on Linux, create the venv with `python -m venv --system-site-packages .venv` (see [QEMU and SPICE](QEMU-and-SPICE#requirements)).
 
@@ -58,7 +82,7 @@ None of these are needed to start the app. Each unlocks a feature, and **Setting
 | **FUSE layer** | **Mount Locally** in Cloud Storage | Linux: `fuse3`. macOS: macFUSE or FUSE-T. Windows: [WinFsp](https://winfsp.dev/rel/) |
 | **WSL2** | QEMU/libvirt and SPICE on Windows | Settings → Linux tools (WSL) → **Install WSL…** |
 | **spice-gtk + PyGObject** | Embedded SPICE console (Linux; on Windows it's inside the Linux tools) | Fedora: `python3-gobject` + `spice-glib`. Debian/Ubuntu: `python3-gi` + `gir1.2-spiceclientglib-2.0` |
-| **FreeRDP 3** | Embedded RDP | Linux: your distro's `freerdp` 3.x package. Windows: see above |
+| **FreeRDP 3** | Embedded RDP | Linux: your distro's `freerdp` 3.x package. macOS: `brew install freerdp`. Windows: see above |
 | **python-glinet** | The [GL.iNet Dashboard](GL.iNet-Dashboard) | `pip install python-glinet` (see the licensing note on that page) |
 
 > **Packaged installs and extras.** Anything you `pip install` into the app's bundled Python (for example `python-glinet`) lives inside the install folder. On Windows the installer wipes that folder on every update, and a new Linux package replaces its venv, so plan to reinstall such extras after updating.
@@ -66,6 +90,7 @@ None of these are needed to start the app. Each unlocks a feature, and **Setting
 ## Updating
 
 - **Windows:** **Settings → General → App Updates → Check for Updates**, then **Download & Install**. The app closes, the installer runs (you'll see a small progress window), and the new version launches on its own.
+- **macOS:** the same **Check for Updates** → **Download & Install** as Windows. The app downloads the new `.dmg`, closes, swaps itself for the new version in place, and reopens. This only works when you're running the `.app`, not from source.
 - **Linux:** Settings will tell you an update exists and link to the release; download and install the new package yourself.
 - **From source:** `git pull` and `pip install -e .` again.
 
@@ -75,5 +100,6 @@ Tick **Include pre-release (beta) updates** if you want to be offered betas.
 
 - **Linux:** `sudo dpkg -r it-toolbox` or `sudo rpm -e it-toolbox`.
 - **Windows:** Apps & features → IT Toolbox. This also removes the app's `it-toolbox` WSL distro, if you set one up.
+- **macOS:** drag **IT Toolbox** from Applications to the Trash.
 
-Neither removes your settings (use **Settings → General → Backup & Restore** first if you want a copy); delete the data folder yourself if you want them gone ([Security and Data](Security-and-Data#where-your-data-lives) lists where).
+None of these remove your settings (use **Settings → General → Backup & Restore** first if you want a copy); delete the data folder yourself if you want them gone ([Security and Data](Security-and-Data#where-your-data-lives) lists where).

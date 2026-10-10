@@ -8,7 +8,7 @@ An honest account of what has been checked against real systems and what hasn't.
 |---|---|---|
 | **Embedded RDP** | Linux and Windows clients, against a real Windows RDP server (loopback and over a real network); mouse, keyboard, live rendering, resizing, fixed resolutions | No automated tests for the RDP core (manual smoke tests only). Clipboard is **local→remote text only**. On the Windows vcpkg build, NTLM fallback and RC4-based security modes are unavailable (normal NLA works). Whether it should replace external clients everywhere is undecided |
 | **IAP tunnels (RDP/SSH/SFTP to GCP)** | Implemented against the Cloud SDK's own tunnel protocol and used for real sessions | Needs correct IAM and firewall on the GCP side (see [Connection Manager](Connection-Manager#how-gcp-connections-work)) |
-| **Windows installer and in-app updater** | Confirmed on a real Windows machine through the 0.3 beta series, including the update loop | Linux has no in-app installer; you install packages yourself |
+| **Windows installer and in-app updater** | Confirmed on a real Windows machine through the 0.3 beta series, including the update loop | Linux has no in-app installer; you install packages yourself. The macOS updater is listed under **macOS** below |
 | **Linux `.deb` / `.rpm`** | Built in CI for one Python version each | Only that distro release; amd64 only |
 | **QEMU / SPICE** | Against a real local libvirt/QEMU host on Linux | Guest-IP discovery parsing was checked with mocked `virsh` output, not a live guest. No macOS support |
 | **QEMU / SPICE on Windows (WSL)** | On Linux with a container standing in for WSL: the built distro, a real VM's SPICE console through the helper, keyboard input | **Not yet run on a real Windows machine**: WSL install, distro setup, Check Tools, a real `qemu+ssh://` host and uninstall are all untested there |
@@ -21,7 +21,7 @@ An honest account of what has been checked against real systems and what hasn't.
 | **Identity Management (GCP)** | Unit tests with mocked Google responses | Not recorded against a real project. Read-only |
 | **Update gcloud** | Unit tests against gcloud's real error wording | Not run against a real gcloud install; the Windows self-update path is unverified |
 | **Config backup / restore** | Unit tests; beta builds v0.3.9-beta.1 and beta.2 | Secrets only work after a restore on a machine with the same SSH key |
-| **macOS** | n/a | No packaged build and no recorded testing; run from source at your own risk |
+| **macOS** | The `.dmg` builds in CI and must pass a signature check and a headless launch. The maintainer tested v0.3.11-beta.3 on a real Apple Silicon Mac and everything worked | Apple Silicon only. Ad-hoc signed, not notarized, so the first launch needs right-click → Open. Embedded RDP needs Homebrew FreeRDP. No QEMU/SPICE. Cloud Storage mounting is untested there |
 
 ## Deliberately out of scope
 

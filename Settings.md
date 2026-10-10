@@ -10,7 +10,10 @@ Shows the installed version and lets you check for a newer one against the proje
 
 - **Check for Updates** reports *Up to date*, or that a newer version exists with a **View Release** link.
 - **Include pre-release (beta) updates** also offers beta releases. Off by default.
-- **Download & Install** appears on **Windows** only. It asks you to confirm, downloads the installer with a progress bar, then the app closes and the installer runs (expect a UAC prompt and a small progress window) and relaunches the new version. On Linux, use **View Release** and install the new package yourself.
+- **Download & Install** appears on **Windows** and **macOS**. It asks you to confirm and downloads the update with a progress bar. Then the app closes, the update installs, and the new version reopens.
+  - **Windows:** the installer runs. Expect a UAC prompt and a small progress window.
+  - **macOS:** the downloaded `.dmg` replaces the app in place. The button only appears when you're running the installed `.app`, not a source checkout.
+- **Linux:** use **View Release** and install the new package yourself.
 
 ### Double-Click Action
 
@@ -89,9 +92,13 @@ Embedded RDP needs FreeRDP 3's native libraries. Windows doesn't ship them and F
 
 **What Fetch does:** it runs `fetch_freerdp_windows.ps1`, shipped inside the app (`it_toolbox/resources/scripts/` in the repository), which downloads a prebuilt DLL bundle from a URL set in that script, unpacks it to a per-user folder under `%LOCALAPPDATA%\it-toolbox\freerdp`, and sets the `IT_TOOLBOX_FREERDP_DIR` environment variable to point at it. That download is **not from GitHub**, so review the script's `Source` parameter and decide whether you're comfortable with it.
 
-**Building your own instead:** install Visual Studio Build Tools with the C++ workload and [vcpkg](https://github.com/microsoft/vcpkg), run `vcpkg install freerdp[client]:x64-windows`, and set `IT_TOOLBOX_FREERDP_DIR` to `<vcpkg root>\installed\x64-windows\bin` (the folder containing `freerdp3.dll`, `freerdp-client3.dll` and `winpr3.dll`). The repo's `docs/windows-freerdp-setup.md` has the full walkthrough. The section shows *Not applicable on this platform* on Linux and macOS (install FreeRDP 3 from your distro instead).
+**Building your own instead:** install Visual Studio Build Tools with the C++ workload and [vcpkg](https://github.com/microsoft/vcpkg), run `vcpkg install freerdp[client]:x64-windows`, and set `IT_TOOLBOX_FREERDP_DIR` to `<vcpkg root>\installed\x64-windows\bin` (the folder containing `freerdp3.dll`, `freerdp-client3.dll` and `winpr3.dll`). The repo's `docs/windows-freerdp-setup.md` has the full walkthrough. The section shows *Not applicable on this platform* on Linux (install FreeRDP 3 from your distro instead). On macOS it becomes **FreeRDP (macOS)**; see below.
 
 Note from the maintainers' verification: the vcpkg build of OpenSSL doesn't load its legacy provider, so NTLM fallback and some RC4-based security modes aren't available. Normal NLA authentication was confirmed to work.
+
+### FreeRDP (macOS)
+
+On a Mac this section only reports status; there's nothing to fetch. It says *FreeRDP libraries loaded — embedded RDP is available* or, if they're missing, asks you to run `brew install freerdp` and relaunch IT Toolbox. The app looks for Homebrew's FreeRDP 3 in `/opt/homebrew/lib` (and `/usr/local/lib`) directly, so a Finder or Dock launch finds it.
 
 ## Terminal
 

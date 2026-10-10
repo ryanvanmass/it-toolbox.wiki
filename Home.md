@@ -34,10 +34,10 @@ Each item in the left sidebar is a **module**. Sessions from any module (termina
 
 | | Linux | Windows | macOS |
 |---|---|---|---|
-| Packaged install | `.deb` (Ubuntu) and `.rpm` (Fedora), amd64 | Installer (`setup.exe`) | none, run from source |
-| Embedded RDP | yes (needs system FreeRDP 3) | yes (Settings can fetch the DLLs) | not documented |
+| Packaged install | `.deb` (Ubuntu) and `.rpm` (Fedora), amd64 | Installer (`setup.exe`) | `.dmg`, Apple Silicon only |
+| Embedded RDP | yes (needs system FreeRDP 3) | yes (Settings can fetch the DLLs) | yes (needs Homebrew FreeRDP 3) |
 | Embedded SPICE and QEMU/libvirt | yes | yes, through an app-managed WSL distro (not yet tested on real Windows) | no |
-| In-app "Download & Install" updates | no (download the package yourself) | yes | no |
+| In-app "Download & Install" updates | no (download the package yourself) | yes | yes |
 
 See [Known Limitations](Known-Limitations) for what has and hasn't been verified on real systems.
 
