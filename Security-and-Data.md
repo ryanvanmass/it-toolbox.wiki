@@ -26,10 +26,10 @@ Installing, updating or uninstalling **never touches** this folder. Files includ
 | `jumpcloud_api_key.age` | Your JumpCloud API key, **encrypted** |
 | `automations.json` | Your saved [automations](Settings#automations): name, shell and script text, **not encrypted**. Don't put passwords in them |
 | `disabled_modules.json` | Which modules you hid in [Settings → Modules](Settings#modules) |
-| `recent_mbox_files.json` | Paths of recently opened `.mbox` files ([General Tools](General-Tools)) |
+| `recent_mbox_files.json` | Paths of recently opened `.mbox` files ([Mbox Browser](Mbox-Browser)) |
 | `recent_eml_files.json` | Paths of recently opened `.eml` files |
-| `sftp_server_test*.json`, `ftp_server_test*.json` | Last settings and saved tests of the [load-test tools](General-Tools#sftp-server-test); **never the password** |
-| `proftpd_servers.json`, `hosting_servers.json` | Servers added to the [ProFTPD Manager](General-Tools#proftpd-manager) and [Hosting Manager](General-Tools#hosting-manager); no passwords |
+| `sftp_server_test*.json`, `ftp_server_test*.json` | Last settings and saved tests of the [load-test tools](SFTP-Server-Test); **never the password** |
+| `proftpd_servers.json`, `hosting_servers.json` | Servers added to the [ProFTPD Manager](ProFTPD-Manager) and [Hosting Manager](Hosting-Manager); no passwords |
 | `pre-restore-backups/` | The safety zip of your previous config, written each time you **Restore Config…** |
 | `wsl/` | (Windows) The app's WSL distro disk and its version marker |
 | a few small single-value files | Default username, RDP resolution and keyboard layout, double-click action, terminal font size, rclone location, SSH-key choices, the pre-release update toggle |

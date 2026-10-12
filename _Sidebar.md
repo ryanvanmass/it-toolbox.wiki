@@ -10,6 +10,12 @@
 - [Shell Launcher](Shell-Launcher)
 - [Cloud Storage](Cloud-Storage)
 - [General Tools](General-Tools)
+  - [Mbox Browser](Mbox-Browser)
+  - [EML Viewer](EML-Viewer)
+  - [SFTP Server Test](SFTP-Server-Test)
+  - [FTP Server Test](FTP-Server-Test)
+  - [ProFTPD Manager](ProFTPD-Manager)
+  - [Hosting Manager](Hosting-Manager)
 - [Identity Management](Identity-Management)
 - [Settings](Settings)
 
