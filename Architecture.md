@@ -26,7 +26,7 @@ Each sidebar entry is a **module**: a `ToolModule` subclass (`modules/__init__.p
 
 1. Connection Manager 2. Shell Launcher 3. Cloud Storage 4. General Tools 5. Identity Management 6. Settings
 
-Every module except Settings is also in `OPTIONAL_MODULES`. That list builds the checkboxes in Settings → Modules, and `load_modules` skips any module whose id is in `disabled_modules.json`, so a hidden module is never constructed. **General Tools** is a container module: its view owns a sidebar tree and routes clicks, menus and tab closes to each tool (for now just `ui/mbox_tool.py`). To add a utility, add a tool class there rather than a new module.
+Every module except Settings is also in `OPTIONAL_MODULES`. That list builds the checkboxes in Settings → Modules, and `load_modules` skips any module whose id is in `disabled_modules.json`, so a hidden module is never constructed. **General Tools** is a container module: its view owns a sidebar tree and routes clicks, menus and tab closes to each tool (`ui/mbox_tool.py`, `eml_tool.py`, `sftp_test_tool.py`, `ftp_test_tool.py`, `proftpd_tool.py`, `hosting_tool.py`). `mbox_tool` and `eml_tool` share the `RecentFilesTool` base, and both viewers share `widgets/message_view.py`; the FTP load tester subclasses the SFTP one through small hooks. The ProFTPD and Hosting managers run a Cockpit module's helper over SSH+sudo (`core/remote_helper.py` is the reusable layer). Long jobs can report progress with `async_utils.run_in_background_with_progress` and `StatusTask.set_progress()`, which drives the status bar's shared progress bar. To add a utility, add a tool class there rather than a new module.
 
 `ToolModule` defines:
 

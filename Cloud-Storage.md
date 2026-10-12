@@ -33,7 +33,7 @@ New remotes appear under **Remotes**. Right-click a remote → **Remove** to del
 | **Upload ▾** | **Upload Files…** or **Upload Folder…** into the current folder. |
 | Right-click an entry | **Download** (files) or **Delete** (files and folders, after a confirmation that says it can't be undone). |
 
-Operations run in the background, so the tab stays responsive during long transfers. Each one reports in the window's **status bar** (bottom left): what's running (for example *Uploading report.pdf to gdrive:Docs…* or *Mounting gdrive…*), then a short result for a few seconds before it returns to *Ready*. Loading remotes, listing folders, downloads, uploads, deletes, mounting, unmounting and removing remotes all show there.
+Operations run in the background, so the tab stays responsive during long transfers. Each one reports in the window's **status bar** (bottom left): what's running (for example *Uploading report.pdf to gdrive:Docs…* or *Mounting gdrive…*), then a short result for a few seconds before it returns to *Ready*. Loading remotes, listing folders, downloads, uploads, deletes, mounting, unmounting and removing remotes all show there. While a **download** runs, a progress bar with a percentage also appears at the right of the status bar; it disappears when the download finishes or fails. Downloads no longer have a five-minute overall limit (large files can take longer); rclone's own idle timeout still ends a stalled transfer, and a failure shows rclone's own message.
 
 ## Mount a remote locally
 
