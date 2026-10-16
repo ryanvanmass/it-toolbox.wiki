@@ -16,6 +16,7 @@
   - [FTP Server Test](FTP-Server-Test)
   - [ProFTPD Manager](ProFTPD-Manager)
   - [Hosting Manager](Hosting-Manager)
+  - [Scheduler Manager](Scheduler-Manager)
 - [Identity Management](Identity-Management)
 - [Settings](Settings)
 

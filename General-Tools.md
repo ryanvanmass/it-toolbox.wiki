@@ -12,6 +12,7 @@ Each tool has its own page with the full writeup; the sections below are a summa
 | [FTP Server Test](FTP-Server-Test) | The same load test for FTP and FTPS | an FTP login |
 | [ProFTPD Manager](ProFTPD-Manager) | Manage cockpit-proftpd servers over SSH, with a live traffic view | SSH access with root or sudo |
 | [Hosting Manager](Hosting-Manager) | Manage cockpit-hosting web servers over SSH | SSH access with root or sudo, cockpit-hosting installed |
+| [Scheduler Manager](Scheduler-Manager) | Manage cockpit-scheduler automated tasks over SSH | SSH access with root or sudo, cockpit-scheduler installed |
 
 ## Mbox Browser
 
@@ -36,3 +37,7 @@ Everything the cockpit-proftpd Cockpit page offers (setup, users with quotas, sp
 ## Hosting Manager
 
 Everything the cockpit-hosting Cockpit page offers: static, PHP, reverse-proxy, Node.js, Python and container sites, Let's Encrypt and custom SSL, databases, cron jobs, SFTP, logs, custom nginx, WordPress/Nextcloud deployment, ClamAV malware scanning and installing the stack. [Full writeup](Hosting-Manager).
+
+## Scheduler Manager
+
+Everything the cockpit-scheduler Cockpit page offers: the task list with create, edit, run now, enable/disable and run history with logs; a schedule picker checked by the server's systemd; notification channels (webhook, Google Chat, Healthchecks.io); and configuration backup and restore. Runs the module's own helper over SSH. [Full writeup](Scheduler-Manager).

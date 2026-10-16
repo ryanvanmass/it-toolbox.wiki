@@ -20,6 +20,11 @@ The embedded RDP client couldn't load FreeRDP's native libraries.
 - **Windows:** **Settings → Remote Desktop → FreeRDP (Windows) → Fetch FreeRDP DLLs**, or build them yourself and set `IT_TOOLBOX_FREERDP_DIR`. See [Settings](Settings#freerdp-windows). The error lists every DLL name it tried.
 - **"Fetch script not found at C:\Program Files\IT Toolbox\Lib\scripts\…":** a bug in installed Windows builds up to v0.3.8 (the script wasn't shipped with the app). Fixed in the v0.3.9 betas; update.
 
+### RDP connection fails right away, or a GCP RDP tab shows an error
+- A refused IAP tunnel now fails within about a second and says why, for example *IAP tunnel refused (4003: failed to connect to backend)* with a hint. The usual fixes are a firewall rule allowing Google's IAP range `35.235.240.0/20`, the IAM permission to use IAP tunnels, and the right VM and project. Network errors give up after about 30 seconds instead of retrying silently.
+- A session that ends before the desktop appears is reported as a failed connection, with FreeRDP's last error when there is one.
+- *RDP Connection Failed: TypeError: this function takes 2 arguments (3 given)* on Windows was a bug in v0.3.11; it is fixed. The fix has been tested on Linux and against the real IAP relay but **not yet on a real Windows machine**.
+
 ### RDP looks wrong or types the wrong characters
 - **Wrong symbols** (Shift+punctuation such as `"` or `:` typing the wrong character or nothing): change [Settings → RDP Keyboard Layout](Settings#rdp-keyboard-layout) to a layout the VM actually has.
 - **Desktop didn't resize:** right-click the RDP tab → **Refresh Resolution**.

@@ -27,7 +27,7 @@ Each item in the left sidebar is a **module**. Sessions from any module (termina
 | [GL.iNet Dashboard](GL.iNet-Dashboard) | Status, clients, WiFi, VPN and reboot for GL.iNet routers | `python-glinet` (optional, not bundled) |
 | [Shell Launcher](Shell-Launcher) | Launch any shell installed on this machine in an embedded terminal | nothing |
 | [Cloud Storage](Cloud-Storage) | Configure, browse, search and locally mount any [rclone](https://rclone.org) remote (S3, SFTP, WebDAV, Drive, …) | `rclone` CLI (plus a FUSE layer for mounting) |
-| [General Tools](General-Tools) | Standalone utilities: [Mbox Browser](Mbox-Browser), [EML Viewer](EML-Viewer), [SFTP](SFTP-Server-Test) and [FTP](FTP-Server-Test) server load tests, [ProFTPD Manager](ProFTPD-Manager) and [Hosting Manager](Hosting-Manager) | nothing (the managers need SSH to the server) |
+| [General Tools](General-Tools) | Standalone utilities: [Mbox Browser](Mbox-Browser), [EML Viewer](EML-Viewer), [SFTP](SFTP-Server-Test) and [FTP](FTP-Server-Test) server load tests, [ProFTPD Manager](ProFTPD-Manager) and [Hosting Manager](Hosting-Manager), [Scheduler Manager](Scheduler-Manager) | nothing (the managers need SSH to the server) |
 | [Identity Management](Identity-Management) | Browse JumpCloud devices and users, and see who has access to your GCP projects | JumpCloud API key; gcloud sign-in for GCP |
 | [Settings](Settings) | Updates, which modules to show, integrations, config backup and restore, RDP and terminal preferences, and your library of session automations | nothing |
 
