@@ -25,6 +25,9 @@ The embedded RDP client couldn't load FreeRDP's native libraries.
 - A session that ends before the desktop appears is reported as a failed connection, with FreeRDP's last error when there is one.
 - *RDP Connection Failed: TypeError: this function takes 2 arguments (3 given)* on Windows was a bug in v0.3.11; it is fixed. The fix has been tested on Linux and against the real IAP relay but **not yet on a real Windows machine**.
 
+### RDP uses a lot of CPU or looks slow
+Session updates are now paced to about 60 frames a second, and a hidden RDP tab does no drawing work. If a particular server still feels slow, try [Settings → RemoteFX graphics pipeline](Settings#remotefx-graphics-pipeline) (off by default; it can use more bandwidth and CPU on xrdp).
+
 ### RDP looks wrong or types the wrong characters
 - **Wrong symbols** (Shift+punctuation such as `"` or `:` typing the wrong character or nothing): change [Settings → RDP Keyboard Layout](Settings#rdp-keyboard-layout) to a layout the VM actually has.
 - **Desktop didn't resize:** right-click the RDP tab → **Refresh Resolution**.

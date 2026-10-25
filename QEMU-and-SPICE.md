@@ -82,6 +82,10 @@ Right-click a VM → **Configure…**. It works on running and stopped VMs, and 
 - **Change the display device** (SPICE or VNC). This is mainly a recovery path: if *Connect via SPICE* fails with "no SPICE port available", the VM was probably created with VNC graphics. Applies at next restart.
 - **Reorder the boot devices** (hard disk, CD-ROM, network).
 
+## Clipboard
+
+Text copied on your machine can be pasted inside an embedded SPICE session, as long as the guest runs **spice-vdagent**. It is **host to guest, text only**, and every open SPICE tab receives the host clipboard. Copying inside the guest doesn't reach your machine, and files and other formats aren't shared. On Windows, where SPICE runs inside the [WSL helper](#windows), the text is relayed to the helper; that path has not been tried on a real Windows machine.
+
 ## Not supported
 
 - Cloud-init or unattended OS installs.
@@ -93,4 +97,4 @@ The repository's `docs/qemu-vm-provisioning-status.md` has the engineering detai
 
 ## Verification status
 
-The maintainers' notes record this being exercised against real libvirt/QEMU hosts on Linux, not just mocked. The Windows route is unverified on real Windows (see [above](#windows)). The guest-IP discovery parsing was checked against mocked `virsh` output, not a live guest. See [Known Limitations](Known-Limitations).
+The maintainers' notes record this being exercised against real libvirt/QEMU hosts on Linux, not just mocked. The clipboard was verified live against a nested Fedora guest with spice-vdagent. The Windows route is unverified on real Windows (see [above](#windows)). The guest-IP discovery parsing was checked against mocked `virsh` output, not a live guest. See [Known Limitations](Known-Limitations).

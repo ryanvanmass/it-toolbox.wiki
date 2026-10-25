@@ -88,6 +88,10 @@ The resolution requested for embedded RDP sessions: **Match window size** (defau
 - *Match window size* resizes the remote desktop as you resize the tab, which is convenient but can redraw slowly on a slow link.
 - A **fixed size** is requested once at connect and never changes; the picture is scaled to fit the tab, keeping its aspect ratio (any spare space shows as bars).
 
+### RemoteFX graphics pipeline
+
+An opt-in checkbox next to **RDP Display**. It turns on the RDP graphics pipeline (rdpgfx with the progressive RemoteFX codec). It is **off by default** because against an xrdp test server it used several times the bandwidth and about 30% more CPU. Windows servers may behave differently, so the toggle exists to compare. It has only been tried against xrdp on Linux.
+
 ### RDP Keyboard Layout
 
 The keyboard layout the app declares to the RDP server. **English (US)** works for most VMs, but the server needs that layout **installed** to interpret keystrokes with it. A non-English Windows image may not have it, which shows up as Shift+punctuation (for example `"` or `:`) typing the wrong character or nothing. Change this only if that happens on a specific VM. Other choices include English (UK), French, German, Spanish, Italian, Portuguese (Brazil), Dutch, Swedish and Japanese.

@@ -2,6 +2,8 @@
 
 General Tools holds standalone utilities that don't belong to a particular connection. Each tool is its own entry under **General Tools** in the sidebar, and its files open as tabs in the shared pane. It needs no account and no extra tools. You can hide it in [Settings → Modules](Settings#modules).
 
+The ProFTPD, Hosting and Scheduler managers can also be reached from the [Cockpit](Cockpit) module, which lists them per machine.
+
 Each tool has its own page with the full writeup; the sections below are a summary.
 
 | Tool | What it does | Needs |

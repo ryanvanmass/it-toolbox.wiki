@@ -9,6 +9,7 @@
 - [GL.iNet Dashboard](GL.iNet-Dashboard)
 - [Shell Launcher](Shell-Launcher)
 - [Cloud Storage](Cloud-Storage)
+- [Cockpit](Cockpit)
 - [General Tools](General-Tools)
   - [Mbox Browser](Mbox-Browser)
   - [EML Viewer](EML-Viewer)

@@ -12,6 +12,10 @@ Shell Launcher finds the shells installed on **this machine** and opens any of t
 
 Terminal text size is set in [Settings → Terminal Font Size](Settings#terminal-font-size). It applies to newly opened tabs, and the same terminal is used for SSH sessions from [Connection Manager](Connection-Manager).
 
+## What runs in the terminal
+
+The embedded terminal (used here and for SSH sessions) handles full-screen programs. tmux, nano and vim start and draw in color with their status and help bars. Arrow and function keys, Alt shortcuts (such as nano's `M-U`), Ctrl+symbol keys and bracketed paste are sent the way xterm sends them, and quitting a full-screen program brings the shell's earlier output back. Wide lines are no longer cut off behind a horizontal scrollbar. The shell is started with `TERM=xterm-256color`, which fixes tmux's "terminal does not support clear" error when the app was started from a desktop entry. Verified on Linux with tmux, nano and vi; **Windows (ConPTY), macOS and real desktop sessions have not been tried**.
+
 ## Which shells appear
 
 **Linux and macOS**
