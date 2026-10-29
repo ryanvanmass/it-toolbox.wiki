@@ -25,6 +25,8 @@ A filterable list of the server's websites. **Create Site…** asks for:
 
 Node.js, Python and container sites can be **started, stopped and restarted**; container sites can also **pull** a new image or update automatically through `podman auto-update`. **Disable Site / Enable Site** and **Move Files** (to another disk, with live progress) are on the site page. **Delete Site…** can also delete the site's databases or keep its files.
 
+With no site selected the page shows a short placeholder. A selected site shows its domain as the heading with type, app and disabled state underneath. The **Settings** tab scrolls and is grouped into cards: **Overview** (paths and facts, with **Move Files**), app cards, **Site Settings** and a **Danger Zone** holding **Delete Site…**. App state shows green when active and red when failed.
+
 Selecting a site shows its own tabs:
 
 | Tab | What you can do |

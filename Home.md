@@ -2,7 +2,7 @@
 
 IT Toolbox is a cross-platform desktop app for IT staff. It puts the tools for reaching and managing infrastructure in one window: Google Cloud VMs over Identity-Aware Proxy (no public IP or VPN), local QEMU/libvirt VMs, hand-registered servers, cloud storage, and your identity provider.
 
-> **Version note.** These pages were last brought up to date against **v0.3.12** (October 2026). The app moves quickly, so when a page and the app disagree, trust the app and please fix the page. Where the maintainers' own notes say a feature is unverified, the page says so.
+> **Version note.** These pages were last brought up to date against **v0.3.13-beta.1** (October 2026). The app moves quickly, so when a page and the app disagree, trust the app and please fix the page. Where the maintainers' own notes say a feature is unverified, the page says so.
 
 ## Start here
 

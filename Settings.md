@@ -15,6 +15,14 @@ Shows the installed version and lets you check for a newer one against the proje
   - **macOS:** the downloaded `.dmg` replaces the app in place. The button only appears when you're running the installed `.app`, not a source checkout.
 - **Linux:** use **View Release** and install the new package yourself.
 
+### Appearance
+
+**Match system** (default), **Light** or **Dark**. Match system follows the operating system's light/dark setting live; the other two force a theme. The change applies immediately, with no restart. The choice is saved in `appearance.txt` and included in [config backups](#backup--restore). The theme has been checked with offscreen screenshots on Linux, **not yet on real Windows or macOS**.
+
+### Manual Connections
+
+**Group manual connections by type (RDP, SSH, SFTP, FTP)**: off by default. When on, Connection Manager's **Manual** list shows one expanded folder per type, sorted, with the connections inside keeping their saved order. It applies immediately. Right-clicking a type folder gives the same **Manage Connections…** menu as the **Manual** root, and search still finds the folder of a matching connection. Saved as `group_manual_connections_by_type.txt` (included in config backups).
+
 ### Modules
 
 A checkbox for each optional module: **Connection Manager**, **Shell Launcher**, **Cloud Storage**, **General Tools** and **Identity Management**. Untick one to hide it from the sidebar. Settings itself can't be hidden, so you can always turn a module back on.
@@ -91,6 +99,14 @@ The resolution requested for embedded RDP sessions: **Match window size** (defau
 ### RemoteFX graphics pipeline
 
 An opt-in checkbox next to **RDP Display**. It turns on the RDP graphics pipeline (rdpgfx with the progressive RemoteFX codec). It is **off by default** because against an xrdp test server it used several times the bandwidth and about 30% more CPU. Windows servers may behave differently, so the toggle exists to compare. It has only been tried against xrdp on Linux.
+
+### Draw sessions with the GPU
+
+On by default. Embedded RDP sessions are uploaded to the graphics card and drawn there, with scaling and letterbox bars done by the GPU (Metal on macOS, Direct3D 11 on Windows, OpenGL on Linux). Machines without a real GPU (software renderers such as llvmpipe, WARP or SwiftShader) keep the older CPU drawing automatically, and so does a session where GPU drawing fails. If a session shows a blank or garbled picture, turn this off. Checked on Linux with a software renderer only; **real GPUs and the Metal/Direct3D backends are not yet tried**.
+
+### H.264 video
+
+**Also use H.264 video when this computer can decode it**, under the RemoteFX pipeline checkbox. Off by default, and only has an effect when the graphics pipeline is on. The server is offered H.264 (AVC420/AVC444) only after the app has test-decoded a sample frame with the installed FreeRDP; if that fails, the session stays on RemoteFX. Which decoder is used is fixed when FreeRDP is built: Media Foundation on Windows, OpenH264 or FFmpeg (optionally VAAPI) on Linux, FFmpeg with VideoToolbox on macOS. Fedora's FreeRDP has software OpenH264 only. Against an xrdp test server H.264 used roughly 25–35% less bandwidth than RemoteFX but was still heavier than plain bitmaps for text-heavy work. **Hardware decoding and Windows servers are not yet tried.**
 
 ### RDP Keyboard Layout
 
